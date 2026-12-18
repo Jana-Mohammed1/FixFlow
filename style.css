@@ -2,7 +2,7 @@
 /* =========================================
    FIXFLOW
    GRAPHITE & LAVENDER
-   Original Design - Updated Color Palette
+   Responsive Bilingual Design
 ========================================= */
 
 /* 1. Color Palette */
@@ -35,15 +35,19 @@
     box-sizing: border-box;
 }
 
-/* 3. Body */
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: var(--lavender-bg);
-    color: var(--text-primary);
+html {
+    scroll-behavior: smooth;
 }
 
-/* 4. Header */
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Tahoma, sans-serif;
+    background: var(--lavender-bg);
+    color: var(--text-primary);
+    transition: direction 0.2s;
+}
+
+/* 3. Header */
 
 header {
     display: flex;
@@ -82,7 +86,7 @@ nav a:hover {
     color: var(--purple-dark);
 }
 
-/* 5. Language Button */
+/* 4. Language Button */
 
 .language {
     border: 1px solid var(--border);
@@ -91,6 +95,7 @@ nav a:hover {
     background: var(--lavender-card);
     color: var(--graphite);
     cursor: pointer;
+    font: inherit;
     transition: 0.2s;
 }
 
@@ -98,7 +103,7 @@ nav a:hover {
     background: var(--lavender-soft);
 }
 
-/* 6. Hero Section */
+/* 5. Hero Section */
 
 .hero {
     padding: 100px 8% 85px;
@@ -117,7 +122,7 @@ nav a:hover {
         );
 }
 
-/* 7. Hero Tag */
+/* 6. Hero Tag */
 
 .tag {
     display: inline-block;
@@ -130,11 +135,11 @@ nav a:hover {
     margin-bottom: 25px;
 }
 
-/* 8. Hero Heading */
+/* 7. Hero Heading */
 
 .hero h1 {
     font-size: clamp(38px, 6vw, 65px);
-    line-height: 1.15;
+    line-height: 1.4;
     max-width: 850px;
     margin: auto;
     color: var(--graphite);
@@ -145,17 +150,17 @@ nav a:hover {
     color: var(--purple);
 }
 
-/* 9. Hero Description */
+/* 8. Hero Description */
 
 .hero p {
     max-width: 620px;
     margin: 24px auto 32px;
     color: var(--text-secondary);
     font-size: 17px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
-/* 10. Hero Actions */
+/* 9. Hero Actions */
 
 .actions {
     display: flex;
@@ -164,7 +169,7 @@ nav a:hover {
     flex-wrap: wrap;
 }
 
-/* 11. Buttons */
+/* 10. Buttons */
 
 .btn {
     display: inline-block;
@@ -198,7 +203,7 @@ nav a:hover {
     background: var(--lavender-soft);
 }
 
-/* 12. General Sections */
+/* 11. General Sections */
 
 .section {
     padding: 75px 8%;
@@ -217,7 +222,7 @@ nav a:hover {
     line-height: 1.7;
 }
 
-/* 13. Service Cards */
+/* 12. Service Cards */
 
 .cards {
     display: grid;
@@ -225,7 +230,7 @@ nav a:hover {
     gap: 22px;
     max-width: 900px;
     margin: auto;
-    text-align: left;
+    text-align: start;
 }
 
 .card {
@@ -254,7 +259,7 @@ nav a:hover {
 
 .card p {
     color: var(--text-secondary);
-    line-height: 1.8;
+    line-height: 1.9;
     font-size: 14px;
     margin-bottom: 22px;
 }
@@ -270,7 +275,7 @@ nav a:hover {
     color: var(--graphite);
 }
 
-/* 14. How It Works Section */
+/* 13. How It Works Section */
 
 .how {
     background: var(--lavender-section);
@@ -307,11 +312,11 @@ nav a:hover {
 
 .step p {
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.8;
     font-size: 14px;
 }
 
-/* 15. Footer */
+/* 14. Footer */
 
 footer {
     padding: 28px 8%;
@@ -322,12 +327,40 @@ footer {
     font-size: 13px;
 }
 
+/* 15. Arabic RTL Support */
+
+html[dir="rtl"] body {
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] .hero h1 {
+    letter-spacing: 0;
+    line-height: 1.7;
+}
+
+html[dir="rtl"] .hero p {
+    line-height: 2;
+}
+
+html[dir="rtl"] .card p,
+html[dir="rtl"] .step p {
+    line-height: 2;
+}
+
+html[dir="rtl"] .tag {
+    letter-spacing: 0;
+}
+
 /* 16. Responsive Design */
 
 @media (max-width: 650px) {
 
     header {
         padding: 18px 5%;
+    }
+
+    nav {
+        gap: 12px;
     }
 
     nav a {
@@ -338,6 +371,14 @@ footer {
         padding: 75px 6%;
     }
 
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
     .cards,
     .steps {
         grid-template-columns: 1fr;
@@ -345,6 +386,10 @@ footer {
 
     .section {
         padding: 60px 6%;
+    }
+
+    .card {
+        padding: 26px;
     }
 
 }
@@ -360,10 +405,12 @@ a:focus-visible {
 /* 18. Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+
 }
