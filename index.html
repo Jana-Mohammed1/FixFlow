@@ -5,254 +5,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FixFlow | Technical Diagnosis</title>
-    <meta name="description" content="Understand technical problems and discover their root causes with FixFlow.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>FixFlow | Technical Diagnosis Platform</title>
+    <meta name="description" content="FixFlow helps individuals and organizations diagnose technical problems and find practical solutions.">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="header">
-    <a href="#home" class="logo">Fix<span>Flow</span><i>.</i></a>
+<header>
+    <div class="logo">Fix<span>Flow.</span></div>
 
-    <nav class="navigation">
+    <nav>
         <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
         <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
         <a href="#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
-    </nav>
 
-    <div class="header-actions">
-        <button class="language" id="languageBtn" onclick="toggleLanguage()">عربي</button>
-        <a href="#services" class="nav-cta" data-en="Get Started" data-ar="ابدأ الآن">Get Started</a>
-    </div>
+        <button class="language" onclick="toggleLanguage()">عربي</button>
+    </nav>
 </header>
 
 <main>
 
 <section class="hero" id="home">
 
-    <div class="hero-content">
-
-        <div class="eyebrow">
-            <span class="status-dot"></span>
-            <span data-en="INTELLIGENT TECHNICAL DIAGNOSIS"
-                  data-ar="التشخيص التقني الذكي">
-                INTELLIGENT TECHNICAL DIAGNOSIS
-            </span>
-        </div>
-
-        <h1>
-            <span data-en="Nothing fails" data-ar="خلف كل خلل">Nothing fails</span>
-            <span class="gradient-text"
-                  data-en="without a reason."
-                  data-ar="سبب يستحق الاكتشاف.">
-                without a reason.
-            </span>
-        </h1>
-
-        <p class="hero-description"
-           data-en="Understand the problem. Discover its root cause. Find the right solution with FixFlow."
-           data-ar="افهم المشكلة، واكتشف سببها الجذري، واعثر على الحل المناسب مع FixFlow.">
-            Understand the problem. Discover its root cause.
-            Find the right solution with FixFlow.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#services" class="button-primary">
-                <span data-en="Start Diagnosis" data-ar="ابدأ التشخيص">Start Diagnosis</span>
-                <span class="arrow">↗</span>
-            </a>
-
-            <a href="#how" class="button-secondary"
-               data-en="Explore Platform" data-ar="اكتشف المنصة">
-                Explore Platform
-            </a>
-        </div>
-
-        <div class="trust-line">
-            <span class="trust-icon">✦</span>
-            <span data-en="From confusion to clarity."
-                  data-ar="من الحيرة إلى وضوح الحل.">
-                From confusion to clarity.
-            </span>
-        </div>
-
+    <div class="tag" id="tag">
+        SMARTER TECHNICAL SUPPORT
     </div>
 
-    <div class="hero-visual">
+    <h1 id="headline">
+        Technical problems,<br>
+        <span>clear solutions.</span>
+    </h1>
 
-        <div class="visual-glow"></div>
+    <p id="intro">
+        Diagnose technical issues, understand what went wrong,
+        and find practical solutions through one intelligent platform.
+    </p>
 
-        <div class="visual-orbit orbit-one"></div>
-        <div class="visual-orbit orbit-two"></div>
+    <div class="actions">
 
-        <div class="visual-card main-visual-card">
-            <div class="visual-top">
-                <div class="mini-logo">F<span>.</span></div>
-                <span class="live-label">
-                    <span class="status-dot"></span>
-                    <span data-en="SYSTEM READY" data-ar="النظام جاهز">SYSTEM READY</span>
-                </span>
-            </div>
+        <a href="#services" class="btn primary" id="start">
+            Get Started →
+        </a>
 
-            <div class="visual-heading">
-                <span data-en="System overview" data-ar="نظرة عامة على النظام">System overview</span>
-                <span class="visual-menu">•••</span>
-            </div>
-
-            <div class="diagnostic-icon">⌘</div>
-
-            <div class="visual-main-text"
-                 data-en="Root cause detection"
-                 data-ar="اكتشاف السبب الجذري">
-                Root cause detection
-            </div>
-
-            <div class="visual-subtext"
-                 data-en="A clearer way to solve technical issues."
-                 data-ar="طريقة أوضح لحل المشكلات التقنية.">
-                A clearer way to solve technical issues.
-            </div>
-
-            <div class="progress-track">
-                <div class="progress-fill"></div>
-            </div>
-
-            <div class="visual-footer">
-                <span data-en="Intelligent analysis" data-ar="تحليل ذكي">Intelligent analysis</span>
-                <span>● <span data-en="Active" data-ar="نشط">Active</span></span>
-            </div>
-        </div>
-
-        <div class="floating-card floating-one">
-            <span class="floating-symbol">⌕</span>
-            <span data-en="Find the cause" data-ar="اكتشف السبب">Find the cause</span>
-        </div>
-
-        <div class="floating-card floating-two">
-            <span class="success-symbol">✓</span>
-            <span data-en="Clear solutions" data-ar="حلول واضحة">Clear solutions</span>
-        </div>
+        <a href="#how" class="btn secondary" id="learn">
+            Discover FixFlow
+        </a>
 
     </div>
 
 </section>
 
-<section class="diagnostic-section" id="services">
+<section class="section" id="services">
 
-    <div class="section-heading">
-        <span class="section-label"
-              data-en="GET STARTED" data-ar="ابدأ من هنا">GET STARTED</span>
+    <h2 id="services-title">Who is FixFlow for?</h2>
 
-        <h2 data-en="What isn't working?"
-            data-ar="ما المشكلة التي تواجهك؟">
-            What isn't working?
-        </h2>
+    <p class="section-description" id="services-desc">
+        Technical diagnosis designed for everyone.
+    </p>
 
-        <p data-en="Choose how you want to use FixFlow."
-           data-ar="اختر الطريقة التي تناسب احتياجك.">
-            Choose how you want to use FixFlow.
-        </p>
-    </div>
+    <div class="cards">
 
-    <div class="service-grid">
+        <div class="card">
 
-        <article class="service-card">
-            <div class="service-icon individual-icon">◉</div>
-            <span class="card-tag"
-                  data-en="PERSONAL USE" data-ar="للاستخدام الشخصي">
-                PERSONAL USE
-            </span>
+            <div class="card-icon">👤</div>
 
-            <h3 data-en="For Individuals" data-ar="للأفراد">For Individuals</h3>
+            <h3 id="individual-title">Individuals</h3>
 
-            <p data-en="Having trouble with your device, internet connection, or digital services? Start here."
-               data-ar="هل تواجه مشكلة في جهازك أو اتصال الإنترنت أو خدماتك الرقمية؟ ابدأ من هنا.">
-                Having trouble with your device, internet connection,
-                or digital services? Start here.
+            <p id="individual-desc">
+                Having a technical problem with your device,
+                internet connection, or digital services?
+                Let FixFlow guide you step by step.
             </p>
 
-            <a href="#" class="card-link">
-                <span data-en="Explore individual services" data-ar="استكشف خدمات الأفراد">Explore individual services</span>
-                <span class="arrow">↗</span>
+            <a href="#" id="individual-link">
+                Explore individual services →
             </a>
-        </article>
 
-        <article class="service-card">
-            <div class="service-icon business-icon">▦</div>
-            <span class="card-tag"
-                  data-en="BUSINESS SOLUTIONS" data-ar="حلول الأعمال">
-                BUSINESS SOLUTIONS
-            </span>
+        </div>
 
-            <h3 data-en="For Businesses" data-ar="للشركات والمؤسسات">For Businesses</h3>
+        <div class="card">
 
-            <p data-en="Diagnose organizational technical issues, understand their impact, and discover practical solutions."
-               data-ar="شخّص المشكلات التقنية في مؤسستك، وافهم تأثيرها، واكتشف حلولًا عملية لأعمالك.">
+            <div class="card-icon">🏢</div>
+
+            <h3 id="business-title">Businesses & Institutions</h3>
+
+            <p id="business-desc">
                 Diagnose organizational technical issues,
-                understand their impact, and discover practical solutions.
+                identify their impact, and discover practical
+                solutions for your operations.
             </p>
 
-            <a href="#" class="card-link">
-                <span data-en="Explore business services" data-ar="استكشف خدمات الشركات">Explore business services</span>
-                <span class="arrow">↗</span>
+            <a href="#" id="business-link">
+                Explore business services →
             </a>
-        </article>
+
+        </div>
 
     </div>
 
 </section>
 
-<section class="how-section" id="how">
+<section class="section how" id="how">
 
-    <div class="section-heading">
-        <span class="section-label"
-              data-en="THE PROCESS" data-ar="آلية العمل">THE PROCESS</span>
+    <h2 id="how-title">How FixFlow works</h2>
 
-        <h2 data-en="From problem to solution."
-            data-ar="من المشكلة إلى الحل.">
-            From problem to solution.
-        </h2>
+    <p class="section-description" id="how-desc">
+        A clear journey from problem to solution.
+    </p>
 
-        <p data-en="A structured journey that makes technical troubleshooting clearer."
-           data-ar="رحلة منظمة تجعل تشخيص المشكلات التقنية أكثر وضوحًا.">
-            A structured journey that makes technical troubleshooting clearer.
-        </p>
-    </div>
+    <div class="steps">
 
-    <div class="steps-grid">
+        <div class="step">
 
-        <article class="step-card">
-            <div class="step-number">01</div>
-            <h3 data-en="Describe" data-ar="صف المشكلة">Describe</h3>
-            <p data-en="Tell us what happened and provide the necessary details."
-               data-ar="أخبرنا بما حدث وأضف التفاصيل اللازمة.">
-                Tell us what happened and provide the necessary details.
+            <div class="number">01</div>
+
+            <h3 id="step1-title">Report</h3>
+
+            <p id="step1-desc">
+                Describe your technical problem and provide
+                the necessary details.
             </p>
-        </article>
 
-        <article class="step-card">
-            <div class="step-number">02</div>
-            <h3 data-en="Diagnose" data-ar="شخّص">Diagnose</h3>
-            <p data-en="Explore possible causes through a structured diagnostic process."
-               data-ar="اكتشف الأسباب المحتملة من خلال خطوات تشخيص منظمة.">
-                Explore possible causes through a structured diagnostic process.
-            </p>
-        </article>
+        </div>
 
-        <article class="step-card">
-            <div class="step-number">03</div>
-            <h3 data-en="Resolve" data-ar="اعثر على الحل">Resolve</h3>
-            <p data-en="Follow practical guidance and verify whether the issue is resolved."
-               data-ar="اتبع الحلول العملية وتحقق من معالجة المشكلة.">
-                Follow practical guidance and verify whether the issue is resolved.
+        <div class="step">
+
+            <div class="number">02</div>
+
+            <h3 id="step2-title">Diagnose</h3>
+
+            <p id="step2-desc">
+                Follow a structured diagnostic process
+                to identify possible causes.
             </p>
-        </article>
+
+        </div>
+
+        <div class="step">
+
+            <div class="number">03</div>
+
+            <h3 id="step3-title">Resolve</h3>
+
+            <p id="step3-desc">
+                Apply practical solutions and verify
+                whether the issue has been resolved.
+            </p>
+
+        </div>
 
     </div>
 
@@ -260,35 +162,148 @@
 
 </main>
 
-<footer class="footer">
-    <a href="#home" class="logo">Fix<span>Flow</span><i>.</i></a>
-    <p data-en="Understand the problem. Discover its root cause."
-       data-ar="افهم المشكلة. اكتشف سببها الجذري.">
-        Understand the problem. Discover its root cause.
-    </p>
-    <span>© 2026 FixFlow. All rights reserved.</span>
+<footer>
+    © 2026 FixFlow. All rights reserved.
 </footer>
 
 <script>
+
     let currentLanguage = "en";
 
     function toggleLanguage() {
-        currentLanguage = currentLanguage === "en" ? "ar" : "en";
 
-        const isArabic = currentLanguage === "ar";
+        const isArabic = currentLanguage === "en";
+
+        currentLanguage = isArabic ? "ar" : "en";
 
         document.documentElement.lang = currentLanguage;
         document.documentElement.dir = isArabic ? "rtl" : "ltr";
 
-        document.querySelectorAll("[data-en][data-ar]").forEach(element => {
-            element.textContent = element.getAttribute(
-                isArabic ? "data-ar" : "data-en"
-            );
+        const translations = {
+
+            tag: [
+                "منصة ذكية للتشخيص التقني",
+                "SMARTER TECHNICAL SUPPORT"
+            ],
+
+            headline: [
+                "المشكلات التقنية،<br><span>حلول واضحة.</span>",
+                "Technical problems,<br><span>clear solutions.</span>"
+            ],
+
+            intro: [
+                "شخّص مشكلاتك التقنية، وافهم أسبابها، واكتشف الحلول العملية من خلال منصة واحدة.",
+                "Diagnose technical issues, understand what went wrong, and find practical solutions through one intelligent platform."
+            ],
+
+            start: [
+                "ابدأ الآن ←",
+                "Get Started →"
+            ],
+
+            learn: [
+                "اكتشف FixFlow",
+                "Discover FixFlow"
+            ],
+
+            "services-title": [
+                "لمن صُممت FixFlow؟",
+                "Who is FixFlow for?"
+            ],
+
+            "services-desc": [
+                "تشخيص تقني مصمم للجميع.",
+                "Technical diagnosis designed for everyone."
+            ],
+
+            "individual-title": [
+                "الأفراد",
+                "Individuals"
+            ],
+
+            "individual-desc": [
+                "هل تواجه مشكلة تقنية في جهازك أو اتصال الإنترنت أو إحدى خدماتك الرقمية؟ ستساعدك FixFlow خطوة بخطوة.",
+                "Having a technical problem with your device, internet connection, or digital services? Let FixFlow guide you step by step."
+            ],
+
+            "individual-link": [
+                "استكشف خدمات الأفراد ←",
+                "Explore individual services →"
+            ],
+
+            "business-title": [
+                "الشركات والمؤسسات",
+                "Businesses & Institutions"
+            ],
+
+            "business-desc": [
+                "شخّص المشكلات التقنية المؤسسية، وحدد نطاق تأثيرها، واكتشف حلولًا عملية لأعمالك.",
+                "Diagnose organizational technical issues, identify their impact, and discover practical solutions for your operations."
+            ],
+
+            "business-link": [
+                "استكشف خدمات الشركات ←",
+                "Explore business services →"
+            ],
+
+            "how-title": [
+                "كيف تعمل FixFlow؟",
+                "How FixFlow works"
+            ],
+
+            "how-desc": [
+                "رحلة واضحة من المشكلة إلى الحل.",
+                "A clear journey from problem to solution."
+            ],
+
+            "step1-title": [
+                "الإبلاغ",
+                "Report"
+            ],
+
+            "step1-desc": [
+                "صف مشكلتك التقنية وأضف التفاصيل اللازمة.",
+                "Describe your technical problem and provide the necessary details."
+            ],
+
+            "step2-title": [
+                "التشخيص",
+                "Diagnose"
+            ],
+
+            "step2-desc": [
+                "اتبع خطوات تشخيص منظمة لتحديد الأسباب المحتملة.",
+                "Follow a structured diagnostic process to identify possible causes."
+            ],
+
+            "step3-title": [
+                "الحل",
+                "Resolve"
+            ],
+
+            "step3-desc": [
+                "طبّق الحلول العملية وتحقق من معالجة المشكلة.",
+                "Apply practical solutions and verify whether the issue has been resolved."
+            ]
+
+        };
+
+        Object.keys(translations).forEach(id => {
+
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.innerHTML =
+                    translations[id][isArabic ? 0 : 1];
+            }
+
         });
 
-        document.getElementById("languageBtn").textContent =
+        document.querySelector(".language").textContent =
             isArabic ? "English" : "عربي";
+
     }
+
 </script>
 
 </body>
