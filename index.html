@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>FixFlow | Technical Diagnosis Platform</title>
-    <meta name="description" content="FixFlow helps individuals and organizations diagnose technical problems and find practical solutions.">
+
+    <meta name="description" content="FixFlow helps individuals and organizations diagnose technical problems and discover practical solutions.">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -17,152 +18,158 @@
     <div class="logo">Fix<span>Flow.</span></div>
 
     <nav>
-        <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
-        <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
-        <a href="#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+        <a href="#home" id="nav-home">Home</a>
+        <a href="#services" id="nav-services">Services</a>
+        <a href="#how" id="nav-how">How it works</a>
 
-        <button class="language" onclick="toggleLanguage()">عربي</button>
+        <button class="language" onclick="toggleLanguage()">
+            عربي
+        </button>
     </nav>
 </header>
 
 <main>
 
-<section class="hero" id="home">
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
 
-    <div class="tag" id="tag">
-        SMARTER TECHNICAL SUPPORT
-    </div>
+        <div class="tag" id="tag">
+            SMART TECHNICAL DIAGNOSIS
+        </div>
 
-    <h1 id="headline">
-        Technical problems,<br>
-        <span>clear solutions.</span>
-    </h1>
+        <h1 id="headline">
+            Nothing breaks<br>
+            <span>without a reason.</span>
+        </h1>
 
-    <p id="intro">
-        Diagnose technical issues, understand what went wrong,
-        and find practical solutions through one intelligent platform.
-    </p>
+        <p id="intro">
+            Behind every issue, an answer is waiting to be discovered.
+        </p>
 
-    <div class="actions">
+        <div class="actions">
 
-        <a href="#services" class="btn primary" id="start">
-            Get Started →
-        </a>
+            <a href="#services" class="btn primary" id="start">
+                Get Started →
+            </a>
 
-        <a href="#how" class="btn secondary" id="learn">
-            Discover FixFlow
-        </a>
-
-    </div>
-
-</section>
-
-<section class="section" id="services">
-
-    <h2 id="services-title">Who is FixFlow for?</h2>
-
-    <p class="section-description" id="services-desc">
-        Technical diagnosis designed for everyone.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-
-            <div class="card-icon">👤</div>
-
-            <h3 id="individual-title">Individuals</h3>
-
-            <p id="individual-desc">
-                Having a technical problem with your device,
-                internet connection, or digital services?
-                Let FixFlow guide you step by step.
-            </p>
-
-            <a href="#" id="individual-link">
-                Explore individual services →
+            <a href="#how" class="btn secondary" id="learn">
+                Discover FixFlow
             </a>
 
         </div>
 
-        <div class="card">
+    </section>
 
-            <div class="card-icon">🏢</div>
+    <!-- SERVICES SECTION -->
+    <section class="section" id="services">
 
-            <h3 id="business-title">Businesses & Institutions</h3>
+        <h2 id="services-title">Who is FixFlow for?</h2>
 
-            <p id="business-desc">
-                Diagnose organizational technical issues,
-                identify their impact, and discover practical
-                solutions for your operations.
-            </p>
+        <p class="section-description" id="services-desc">
+            Technical diagnosis designed for everyone.
+        </p>
 
-            <a href="#" id="business-link">
-                Explore business services →
-            </a>
+        <div class="cards">
 
-        </div>
+            <div class="card">
 
-    </div>
+                <div class="card-icon">👤</div>
 
-</section>
+                <h3 id="individual-title">Individuals</h3>
 
-<section class="section how" id="how">
+                <p id="individual-desc">
+                    Having a technical problem with your device,
+                    internet connection, or digital services?
+                    Let FixFlow guide you step by step.
+                </p>
 
-    <h2 id="how-title">How FixFlow works</h2>
+                <a href="#how" id="individual-link">
+                    Explore individual services →
+                </a>
 
-    <p class="section-description" id="how-desc">
-        A clear journey from problem to solution.
-    </p>
+            </div>
 
-    <div class="steps">
+            <div class="card">
 
-        <div class="step">
+                <div class="card-icon">🏢</div>
 
-            <div class="number">01</div>
+                <h3 id="business-title">
+                    Businesses & Institutions
+                </h3>
 
-            <h3 id="step1-title">Report</h3>
+                <p id="business-desc">
+                    Diagnose organizational technical issues,
+                    identify their impact, and discover practical
+                    solutions for your operations.
+                </p>
 
-            <p id="step1-desc">
-                Describe your technical problem and provide
-                the necessary details.
-            </p>
+                <a href="#how" id="business-link">
+                    Explore business services →
+                </a>
 
-        </div>
-
-        <div class="step">
-
-            <div class="number">02</div>
-
-            <h3 id="step2-title">Diagnose</h3>
-
-            <p id="step2-desc">
-                Follow a structured diagnostic process
-                to identify possible causes.
-            </p>
+            </div>
 
         </div>
 
-        <div class="step">
+    </section>
 
-            <div class="number">03</div>
+    <!-- HOW IT WORKS SECTION -->
+    <section class="section how" id="how">
 
-            <h3 id="step3-title">Resolve</h3>
+        <h2 id="how-title">How FixFlow works</h2>
 
-            <p id="step3-desc">
-                Apply practical solutions and verify
-                whether the issue has been resolved.
-            </p>
+        <p class="section-description" id="how-desc">
+            A clear journey from problem to solution.
+        </p>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="number">01</div>
+
+                <h3 id="step1-title">Report</h3>
+
+                <p id="step1-desc">
+                    Describe your technical problem and provide
+                    the necessary details.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">02</div>
+
+                <h3 id="step2-title">Diagnose</h3>
+
+                <p id="step2-desc">
+                    Follow a structured diagnostic process
+                    to identify possible causes.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <div class="number">03</div>
+
+                <h3 id="step3-title">Resolve</h3>
+
+                <p id="step3-desc">
+                    Apply practical solutions and verify
+                    whether the issue has been resolved.
+                </p>
+
+            </div>
 
         </div>
 
-    </div>
-
-</section>
+    </section>
 
 </main>
 
-<footer>
+<footer id="footer">
     © 2026 FixFlow. All rights reserved.
 </footer>
 
@@ -170,137 +177,113 @@
 
     let currentLanguage = "en";
 
+    const translations = {
+
+        en: {
+            "nav-home": "Home",
+            "nav-services": "Services",
+            "nav-how": "How it works",
+
+            "tag": "SMART TECHNICAL DIAGNOSIS",
+
+            "headline": 'Nothing breaks<br><span>without a reason.</span>',
+
+            "intro": "Behind every issue, an answer is waiting to be discovered.",
+
+            "start": "Get Started →",
+            "learn": "Discover FixFlow",
+
+            "services-title": "Who is FixFlow for?",
+            "services-desc": "Technical diagnosis designed for everyone.",
+
+            "individual-title": "Individuals",
+            "individual-desc": "Having a technical problem with your device, internet connection, or digital services? Let FixFlow guide you step by step.",
+            "individual-link": "Explore individual services →",
+
+            "business-title": "Businesses & Institutions",
+            "business-desc": "Diagnose organizational technical issues, identify their impact, and discover practical solutions for your operations.",
+            "business-link": "Explore business services →",
+
+            "how-title": "How FixFlow works",
+            "how-desc": "A clear journey from problem to solution.",
+
+            "step1-title": "Report",
+            "step1-desc": "Describe your technical problem and provide the necessary details.",
+
+            "step2-title": "Diagnose",
+            "step2-desc": "Follow a structured diagnostic process to identify possible causes.",
+
+            "step3-title": "Resolve",
+            "step3-desc": "Apply practical solutions and verify whether the issue has been resolved.",
+
+            "footer": "© 2026 FixFlow. All rights reserved."
+        },
+
+        ar: {
+            "nav-home": "الرئيسية",
+            "nav-services": "الخدمات",
+            "nav-how": "كيف تعمل",
+
+            "tag": "تشخيص تقني ذكي",
+
+            "headline": 'لا شيء يتعطل<br><span>بلا سبب.</span>',
+
+            "intro": "خلف كل خلل، إجابة تنتظر أن تُكتشف.",
+
+            "start": "ابدأ الآن ←",
+            "learn": "اكتشف FixFlow",
+
+            "services-title": "لمن صُممت FixFlow؟",
+            "services-desc": "تشخيص تقني مصمم للجميع.",
+
+            "individual-title": "الأفراد",
+            "individual-desc": "هل تواجه مشكلة تقنية في جهازك أو اتصال الإنترنت أو إحدى خدماتك الرقمية؟ ستساعدك FixFlow خطوة بخطوة.",
+            "individual-link": "استكشف خدمات الأفراد ←",
+
+            "business-title": "الشركات والمؤسسات",
+            "business-desc": "شخّص المشكلات التقنية في مؤسستك، وحدد نطاق تأثيرها، واكتشف حلولًا عملية تدعم أعمالك.",
+            "business-link": "استكشف خدمات الشركات ←",
+
+            "how-title": "كيف تعمل FixFlow؟",
+            "how-desc": "رحلة واضحة من المشكلة إلى الحل.",
+
+            "step1-title": "الإبلاغ",
+            "step1-desc": "صف مشكلتك التقنية وأضف التفاصيل اللازمة.",
+
+            "step2-title": "التشخيص",
+            "step2-desc": "اتبع خطوات تشخيص منظمة لتحديد الأسباب المحتملة.",
+
+            "step3-title": "الحل",
+            "step3-desc": "طبّق الحلول العملية وتحقق من معالجة المشكلة.",
+
+            "footer": "© 2026 FixFlow. جميع الحقوق محفوظة."
+        }
+
+    };
+
     function toggleLanguage() {
 
-        const isArabic = currentLanguage === "en";
+        currentLanguage = currentLanguage === "en" ? "ar" : "en";
 
-        currentLanguage = isArabic ? "ar" : "en";
+        const languageContent = translations[currentLanguage];
 
         document.documentElement.lang = currentLanguage;
-        document.documentElement.dir = isArabic ? "rtl" : "ltr";
 
-        const translations = {
+        document.documentElement.dir =
+            currentLanguage === "ar" ? "rtl" : "ltr";
 
-            tag: [
-                "منصة ذكية للتشخيص التقني",
-                "SMARTER TECHNICAL SUPPORT"
-            ],
-
-            headline: [
-                "المشكلات التقنية،<br><span>حلول واضحة.</span>",
-                "Technical problems,<br><span>clear solutions.</span>"
-            ],
-
-            intro: [
-                "شخّص مشكلاتك التقنية، وافهم أسبابها، واكتشف الحلول العملية من خلال منصة واحدة.",
-                "Diagnose technical issues, understand what went wrong, and find practical solutions through one intelligent platform."
-            ],
-
-            start: [
-                "ابدأ الآن ←",
-                "Get Started →"
-            ],
-
-            learn: [
-                "اكتشف FixFlow",
-                "Discover FixFlow"
-            ],
-
-            "services-title": [
-                "لمن صُممت FixFlow؟",
-                "Who is FixFlow for?"
-            ],
-
-            "services-desc": [
-                "تشخيص تقني مصمم للجميع.",
-                "Technical diagnosis designed for everyone."
-            ],
-
-            "individual-title": [
-                "الأفراد",
-                "Individuals"
-            ],
-
-            "individual-desc": [
-                "هل تواجه مشكلة تقنية في جهازك أو اتصال الإنترنت أو إحدى خدماتك الرقمية؟ ستساعدك FixFlow خطوة بخطوة.",
-                "Having a technical problem with your device, internet connection, or digital services? Let FixFlow guide you step by step."
-            ],
-
-            "individual-link": [
-                "استكشف خدمات الأفراد ←",
-                "Explore individual services →"
-            ],
-
-            "business-title": [
-                "الشركات والمؤسسات",
-                "Businesses & Institutions"
-            ],
-
-            "business-desc": [
-                "شخّص المشكلات التقنية المؤسسية، وحدد نطاق تأثيرها، واكتشف حلولًا عملية لأعمالك.",
-                "Diagnose organizational technical issues, identify their impact, and discover practical solutions for your operations."
-            ],
-
-            "business-link": [
-                "استكشف خدمات الشركات ←",
-                "Explore business services →"
-            ],
-
-            "how-title": [
-                "كيف تعمل FixFlow؟",
-                "How FixFlow works"
-            ],
-
-            "how-desc": [
-                "رحلة واضحة من المشكلة إلى الحل.",
-                "A clear journey from problem to solution."
-            ],
-
-            "step1-title": [
-                "الإبلاغ",
-                "Report"
-            ],
-
-            "step1-desc": [
-                "صف مشكلتك التقنية وأضف التفاصيل اللازمة.",
-                "Describe your technical problem and provide the necessary details."
-            ],
-
-            "step2-title": [
-                "التشخيص",
-                "Diagnose"
-            ],
-
-            "step2-desc": [
-                "اتبع خطوات تشخيص منظمة لتحديد الأسباب المحتملة.",
-                "Follow a structured diagnostic process to identify possible causes."
-            ],
-
-            "step3-title": [
-                "الحل",
-                "Resolve"
-            ],
-
-            "step3-desc": [
-                "طبّق الحلول العملية وتحقق من معالجة المشكلة.",
-                "Apply practical solutions and verify whether the issue has been resolved."
-            ]
-
-        };
-
-        Object.keys(translations).forEach(id => {
+        Object.keys(languageContent).forEach(id => {
 
             const element = document.getElementById(id);
 
             if (element) {
-                element.innerHTML =
-                    translations[id][isArabic ? 0 : 1];
+                element.innerHTML = languageContent[id];
             }
 
         });
 
         document.querySelector(".language").textContent =
-            isArabic ? "English" : "عربي";
+            currentLanguage === "ar" ? "English" : "عربي";
 
     }
 
