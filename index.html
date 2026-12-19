@@ -11,21 +11,28 @@
     <meta name="description" content="FixFlow helps individuals and organizations diagnose technical problems and discover practical solutions.">
 
     <!-- Arabic Font: IBM Plex Sans Arabic -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
+
 <body>
 
 <header>
+
     <div class="logo">Fix<span>Flow.</span></div>
 
     <nav>
+
         <a href="#home" id="nav-home">Home</a>
+
         <a href="#services" id="nav-services">Services</a>
+
         <a href="#how" id="nav-how">How it works</a>
 
         <button
@@ -35,8 +42,11 @@
             aria-label="Change language">
             عربي
         </button>
+
     </nav>
+
 </header>
+
 
 <main>
 
@@ -57,19 +67,21 @@
             Behind every issue, an answer is waiting to be discovered.
         </p>
 
+
         <div class="actions">
 
             <a href="#services" class="btn primary" id="start">
                 Get Started →
             </a>
 
-            <a href="report.html" class="btn primary" id="start">
+            <a href="report.html" class="btn primary" id="learn">
                 Discover FixFlow
             </a>
 
         </div>
 
     </section>
+
 
     <!-- SERVICES SECTION -->
 
@@ -83,7 +95,11 @@
             For anyone facing a problem and unsure where to begin.
         </p>
 
+
         <div class="cards">
+
+
+            <!-- INDIVIDUALS -->
 
             <div class="card">
 
@@ -104,6 +120,9 @@
                 </a>
 
             </div>
+
+
+            <!-- BUSINESSES -->
 
             <div class="card">
 
@@ -129,6 +148,7 @@
 
     </section>
 
+
     <!-- HOW IT WORKS SECTION -->
 
     <section class="section how" id="how">
@@ -141,13 +161,19 @@
             A clear journey from problem to solution.
         </p>
 
+
         <div class="steps">
+
+
+            <!-- STEP 1 -->
 
             <div class="step">
 
                 <div class="number">01</div>
 
-                <h3 id="step1-title">Report</h3>
+                <h3 id="step1-title">
+                    Report
+                </h3>
 
                 <p id="step1-desc">
                     Describe your technical problem and provide
@@ -156,11 +182,16 @@
 
             </div>
 
+
+            <!-- STEP 2 -->
+
             <div class="step">
 
                 <div class="number">02</div>
 
-                <h3 id="step2-title">Diagnose</h3>
+                <h3 id="step2-title">
+                    Diagnose
+                </h3>
 
                 <p id="step2-desc">
                     Follow a structured diagnostic process
@@ -169,11 +200,16 @@
 
             </div>
 
+
+            <!-- STEP 3 -->
+
             <div class="step">
 
                 <div class="number">03</div>
 
-                <h3 id="step3-title">Resolve</h3>
+                <h3 id="step3-title">
+                    Resolve
+                </h3>
 
                 <p id="step3-desc">
                     Apply practical solutions and verify
@@ -188,23 +224,43 @@
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer id="footer">
     © 2026 FixFlow. All rights reserved.
 </footer>
 
+
+
 <script>
 
-    let currentLanguage = "en";
+    // Get saved language
+
+    let currentLanguage =
+        localStorage.getItem("fixflowLanguage") || "en";
+
+
+    // TRANSLATIONS
 
     const translations = {
 
+
+        // ENGLISH
+
         en: {
 
-            "nav-home": "Home",
-            "nav-services": "Services",
-            "nav-how": "How it works",
+            "nav-home":
+                "Home",
 
-            "tag": "SMART TECHNICAL DIAGNOSIS",
+            "nav-services":
+                "Services",
+
+            "nav-how":
+                "How it works",
+
+            "tag":
+                "SMART TECHNICAL DIAGNOSIS",
 
             "headline":
                 'Nothing breaks<br><span>without a reason.</span>',
@@ -212,15 +268,20 @@
             "intro":
                 "Behind every issue, an answer is waiting to be discovered.",
 
-            "start": "Get Started →",
-            "learn": "Discover FixFlow",
+            "start":
+                "Get Started →",
 
-            "services-title": "Who is FixFlow for?",
+            "learn":
+                "Discover FixFlow",
+
+            "services-title":
+                "Who is FixFlow for?",
 
             "services-desc":
                 "For anyone facing a problem and unsure where to begin.",
 
-            "individual-title": "Individuals",
+            "individual-title":
+                "Individuals",
 
             "individual-desc":
                 "Having a technical problem with your device, internet connection, or digital services? Let FixFlow guide you step by step.",
@@ -237,22 +298,26 @@
             "business-link":
                 "Explore business services →",
 
-            "how-title": "How FixFlow works",
+            "how-title":
+                "How FixFlow works",
 
             "how-desc":
                 "A clear journey from problem to solution.",
 
-            "step1-title": "Report",
+            "step1-title":
+                "Report",
 
             "step1-desc":
                 "Describe your technical problem and provide the necessary details.",
 
-            "step2-title": "Diagnose",
+            "step2-title":
+                "Diagnose",
 
             "step2-desc":
                 "Follow a structured diagnostic process to identify possible causes.",
 
-            "step3-title": "Resolve",
+            "step3-title":
+                "Resolve",
 
             "step3-desc":
                 "Apply practical solutions and verify whether the issue has been resolved.",
@@ -262,13 +327,22 @@
 
         },
 
+
+        // ARABIC
+
         ar: {
 
-            "nav-home": "الرئيسية",
-            "nav-services": "الخدمات",
-            "nav-how": "كيف تعمل",
+            "nav-home":
+                "الرئيسية",
 
-            "tag": "تشخيص تقني ذكي",
+            "nav-services":
+                "الخدمات",
+
+            "nav-how":
+                "كيف تعمل",
+
+            "tag":
+                "تشخيص تقني ذكي",
 
             "headline":
                 'لا شيء يتعطل بلا سبب.',
@@ -276,8 +350,11 @@
             "intro":
                 "خلف كل خلل، إجابة تنتظر أن تُكتشف.",
 
-            "start": "ابدأ الآن ←",
-            "learn": "اكتشف FixFlow",
+            "start":
+                "ابدأ الآن ←",
+
+            "learn":
+                "اكتشف FixFlow",
 
             "services-title":
                 "لمن صُممت FixFlow؟",
@@ -335,42 +412,43 @@
     };
 
 
+
+    // CHANGE LANGUAGE
+
     function setLanguage(language) {
 
         currentLanguage = language;
+
         localStorage.setItem("fixflowLanguage", language);
 
-        const languageContent = translations[language];
+
+        const languageContent =
+            translations[language];
+
 
         document.documentElement.lang = language;
 
         document.documentElement.dir =
             language === "ar" ? "rtl" : "ltr";
 
+
+        // Update page content
+
         Object.entries(languageContent).forEach(
             ([id, text]) => {
 
-                const element = document.getElementById(id);
+                const element =
+                    document.getElementById(id);
 
                 if (element) {
+
                     element.innerHTML = text;
+
                 }
 
             }
         );
 
-        // Update navigation
-
-        document.querySelectorAll("nav a").forEach(link => {
-
-            const translatedText =
-                languageContent[link.id];
-
-            if (translatedText) {
-                link.textContent = translatedText;
-            }
-
-        });
 
         // Update language button
 
@@ -383,6 +461,9 @@
     }
 
 
+
+    // TOGGLE LANGUAGE
+
     function toggleLanguage() {
 
         const newLanguage =
@@ -392,7 +473,15 @@
 
     }
 
+
+
+    // APPLY SAVED LANGUAGE WHEN PAGE LOADS
+
+    setLanguage(currentLanguage);
+
+
 </script>
+
 
 </body>
 </html>
