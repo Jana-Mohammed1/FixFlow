@@ -44,7 +44,6 @@ body {
         "Segoe UI", Tahoma, sans-serif;
     background: var(--lavender-bg);
     color: var(--text-primary);
-    transition: direction 0.2s;
 }
 
 /* 3. Header */
@@ -148,20 +147,6 @@ nav a:hover {
 
 .hero h1 span {
     color: var(--purple);
-}
-
-/* Hero Heading Language Control */
-
-html[lang="en"] .hero-headline {
-    direction: ltr;
-}
-
-html[lang="ar"] .hero-headline {
-    direction: rtl;
-    letter-spacing: 0;
-    line-height: 1.7;
-    white-space: nowrap;
-    font-size: clamp(26px, 5vw, 52px);
 }
 
 /* 8. Hero Description */
@@ -341,28 +326,73 @@ footer {
     font-size: 13px;
 }
 
-/* 15. Arabic RTL Support */
+/* 15. Arabic Typography */
 
-html[dir="rtl"] body {
-    font-family: Tahoma, Arial, sans-serif;
+html[lang="ar"] body {
+    font-family: "IBM Plex Sans Arabic",
+        Tahoma, Arial, sans-serif;
 }
 
-html[dir="rtl"] .hero h1 {
+html[lang="ar"] .hero-headline {
+    direction: rtl;
+    white-space: nowrap;
     letter-spacing: 0;
-    line-height: 1.7;
+    font-size: clamp(24px, 5.2vw, 48px);
+    line-height: 1.6;
+    font-weight: 700;
 }
 
-html[dir="rtl"] .hero p {
+html[lang="ar"] .hero-headline span {
+    font-weight: 700;
+}
+
+html[lang="ar"] .hero p {
     line-height: 2;
+    font-size: 16px;
+    font-weight: 400;
 }
 
-html[dir="rtl"] .card p,
-html[dir="rtl"] .step p {
-    line-height: 2;
-}
-
-html[dir="rtl"] .tag {
+html[lang="ar"] .tag {
     letter-spacing: 0;
+    font-weight: 600;
+}
+
+html[lang="ar"] nav a {
+    font-size: 14px;
+}
+
+html[lang="ar"] .language,
+html[lang="ar"] .btn {
+    font-family: inherit;
+}
+
+html[lang="ar"] .section h2 {
+    font-weight: 700;
+}
+
+html[lang="ar"] .section-description {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+html[lang="ar"] .card h3,
+html[lang="ar"] .step h3 {
+    font-weight: 600;
+}
+
+html[lang="ar"] .card p,
+html[lang="ar"] .step p {
+    line-height: 2;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+html[lang="ar"] .card a {
+    font-weight: 600;
+}
+
+html[lang="ar"] footer {
+    font-size: 13px;
 }
 
 /* 16. Responsive Design */
@@ -390,10 +420,15 @@ html[dir="rtl"] .tag {
     }
 
     html[lang="ar"] .hero-headline {
-        font-size: clamp(23px, 7vw, 38px);
+        font-size: clamp(20px, 6.2vw, 32px);
+        line-height: 1.7;
     }
 
     .hero p {
+        font-size: 15px;
+    }
+
+    html[lang="ar"] .hero p {
         font-size: 15px;
     }
 
@@ -408,6 +443,10 @@ html[dir="rtl"] .tag {
 
     .card {
         padding: 26px;
+    }
+
+    html[lang="ar"] .section h2 {
+        font-size: 27px;
     }
 
 }
