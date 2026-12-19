@@ -635,3 +635,19 @@ html[lang="ar"] .report-submit {
     }
 
 }
+/* =========================================
+   20. FIX START BUTTON TEXT COLOR
+========================================= */
+
+#start,
+html[lang="ar"] #start,
+html[lang="en"] #start {
+    background-color: var(--graphite);
+    color: #F8F6FC !important;
+    text-decoration: none;
+}
+
+#start:hover {
+    background-color: var(--graphite-light);
+    color: #F8F6FC !important;
+}
