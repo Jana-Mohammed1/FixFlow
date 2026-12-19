@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report a Problem | FixFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo" style="text-decoration:none;">
+        Fix<span>Flow.</span>
+    </a>
+
+    <nav>
+        <a href="index.html" id="nav-home">Home</a>
+
+        <button
+            class="language"
+            type="button"
+            onclick="toggleLanguage()">
+            عربي
+        </button>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <section class="report-section">
+
+        <div class="report-container">
+
+            <div class="tag" id="report-tag">
+                PROBLEM SUBMISSION
+            </div>
+
+            <h1 id="report-title">
+                Let's understand your problem.
+            </h1>
+
+            <p class="report-intro" id="report-intro">
+                Tell us a little about what's happening.
+                We'll guide you through the next steps.
+            </p>
+
+
+            <form id="problem-form">
+
+                <!-- Problem Category -->
+
+                <div class="form-group">
+
+                    <label for="category" id="category-label">
+                        1. What type of problem are you facing?
+                    </label>
+
+                    <select id="category" required>
+
+                        <option value="" id="category-placeholder">
+                            Select a category
+                        </option>
+
+                        <option value="network" id="option-network">
+                            Internet & Network
+                        </option>
+
+                        <option value="hardware" id="option-hardware">
+                            Devices & Hardware
+                        </option>
+
+                        <option value="software" id="option-software">
+                            Software & Applications
+                        </option>
+
+                        <option value="other" id="option-other">
+                            Other Technical Issues
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Problem Description -->
+
+                <div class="form-group">
+
+                    <label for="description" id="description-label">
+                        2. Describe your problem
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="5"
+                        required
+                        placeholder="Describe what happened...">
+                    </textarea>
+
+                </div>
+
+
+                <!-- Device Type -->
+
+                <div class="form-group">
+
+                    <label for="device" id="device-label">
+                        3. Which device is affected?
+                    </label>
+
+                    <select id="device" required>
+
+                        <option value="" id="device-placeholder">
+                            Select your device
+                        </option>
+
+                        <option value="computer" id="device-computer">
+                            Computer / Laptop
+                        </option>
+
+                        <option value="phone" id="device-phone">
+                            Smartphone / Tablet
+                        </option>
+
+                        <option value="router" id="device-router">
+                            Router / Network Device
+                        </option>
+
+                        <option value="other" id="device-other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Problem Duration -->
+
+                <div class="form-group">
+
+                    <label for="duration" id="duration-label">
+                        4. When did the problem start?
+                    </label>
+
+                    <select id="duration" required>
+
+                        <option value="" id="duration-placeholder">
+                            Select an answer
+                        </option>
+
+                        <option value="now" id="duration-now">
+                            Just now
+                        </option>
+
+                        <option value="today" id="duration-today">
+                            Earlier today
+                        </option>
+
+                        <option value="days" id="duration-days">
+                            A few days ago
+                        </option>
+
+                        <option value="week" id="duration-week">
+                            More than a week ago
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button
+                    type="submit"
+                    class="btn primary report-submit"
+                    id="continue-button">
+
+                    Continue →
+
+                </button>
+
+                <p id="form-message" class="form-message"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer id="footer">
+    © 2026 FixFlow. All rights reserved.
+</footer>
+
+
+<script>
+
+    let currentLanguage =
+        localStorage.getItem("fixflowLanguage") || "en";
+
+
+    const translations = {
+
+        en: {
+
+            "nav-home": "Home",
+
+            "report-tag": "PROBLEM SUBMISSION",
+
+            "report-title":
+                "Let's understand your problem.",
+
+            "report-intro":
+                "Tell us a little about what's happening. We'll guide you through the next steps.",
+
+            "category-label":
+                "1. What type of problem are you facing?",
+
+            "category-placeholder":
+                "Select a category",
+
+            "option-network":
+                "Internet & Network",
+
+            "option-hardware":
+                "Devices & Hardware",
+
+            "option-software":
+                "Software & Applications",
+
+            "option-other":
+                "Other Technical Issues",
+
+            "description-label":
+                "2. Describe your problem",
+
+            "description-placeholder":
+                "Describe what happened...",
+
+            "device-label":
+                "3. Which device is affected?",
+
+            "device-placeholder":
+                "Select your device",
+
+            "device-computer":
+                "Computer / Laptop",
+
+            "device-phone":
+                "Smartphone / Tablet",
+
+            "device-router":
+                "Router / Network Device",
+
+            "device-other":
+                "Other",
+
+            "duration-label":
+                "4. When did the problem start?",
+
+            "duration-placeholder":
+                "Select an answer",
+
+            "duration-now":
+                "Just now",
+
+            "duration-today":
+                "Earlier today",
+
+            "duration-days":
+                "A few days ago",
+
+            "duration-week":
+                "More than a week ago",
+
+            "continue-button":
+                "Continue →",
+
+            "form-message":
+                "This is a front-end prototype. Your information has not been submitted yet.",
+
+            "footer":
+                "© 2026 FixFlow. All rights reserved."
+
+        },
+
+
+        ar: {
+
+            "nav-home":
+                "الرئيسية",
+
+            "report-tag":
+                "تقديم مشكلة",
+
+            "report-title":
+                "دعنا نفهم مشكلتك.",
+
+            "report-intro":
+                "أخبرنا قليلًا عمّا تواجهه، وسنرشدك إلى الخطوات التالية.",
+
+            "category-label":
+                "1. ما نوع المشكلة التي تواجهها؟",
+
+            "category-placeholder":
+                "اختر نوع المشكلة",
+
+            "option-network":
+                "الإنترنت والشبكات",
+
+            "option-hardware":
+                "الأجهزة والمكونات المادية",
+
+            "option-software":
+                "البرامج والتطبيقات",
+
+            "option-other":
+                "مشكلات تقنية أخرى",
+
+            "description-label":
+                "2. صف المشكلة التي تواجهها",
+
+            "description-placeholder":
+                "اشرح ما الذي حدث...",
+
+            "device-label":
+                "3. ما الجهاز المتأثر بالمشكلة؟",
+
+            "device-placeholder":
+                "اختر نوع الجهاز",
+
+            "device-computer":
+                "كمبيوتر / لابتوب",
+
+            "device-phone":
+                "هاتف ذكي / جهاز لوحي",
+
+            "device-router":
+                "جهاز التوجيه (Router) / جهاز شبكي",
+
+            "device-other":
+                "جهاز آخر",
+
+            "duration-label":
+                "4. متى بدأت المشكلة؟",
+
+            "duration-placeholder":
+                "اختر الإجابة",
+
+            "duration-now":
+                "منذ قليل",
+
+            "duration-today":
+                "في وقت سابق اليوم",
+
+            "duration-days":
+                "منذ عدة أيام",
+
+            "duration-week":
+                "منذ أكثر من أسبوع",
+
+            "continue-button":
+                "متابعة ←",
+
+            "form-message":
+                "هذه نسخة تجريبية للواجهة فقط. لم يتم إرسال بياناتك أو حفظها بعد.",
+
+            "footer":
+                "© 2026 FixFlow. جميع الحقوق محفوظة."
+
+        }
+
+    };
+
+
+    function setLanguage(language) {
+
+        currentLanguage = language;
+
+        localStorage.setItem("fixflowLanguage", language);
+
+        document.documentElement.lang = language;
+
+        document.documentElement.dir =
+            language === "ar" ? "rtl" : "ltr";
+
+
+        Object.entries(translations[language]).forEach(
+            ([id, value]) => {
+
+                const element =
+                    document.getElementById(id);
+
+                if (element) {
+
+                    if (id === "description-placeholder") {
+
+                        element.placeholder = value;
+
+                    } else {
+
+                        element.textContent = value;
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        document.querySelector(".language").textContent =
+            language === "ar" ? "English" : "عربي";
+
+    }
+
+
+    function toggleLanguage() {
+
+        const newLanguage =
+            currentLanguage === "en" ? "ar" : "en";
+
+        setLanguage(newLanguage);
+
+    }
+
+
+    document.getElementById("problem-form")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const message =
+                translations[currentLanguage]["form-message"];
+
+            document.getElementById("form-message")
+                .textContent = message;
+
+        });
+
+
+    setLanguage(currentLanguage);
+
+</script>
+
+</body>
+</html>
