@@ -525,6 +525,7 @@ function toggleLanguage() {
 }
 
 
+
 // =========================================
 // FORM SUBMISSION
 // =========================================
@@ -534,15 +535,34 @@ document.getElementById("problem-form")
 
         event.preventDefault();
 
-        const message =
-            translations[currentLanguage]["form-message"];
+        // Collect problem information
 
-        const messageElement =
-            document.getElementById("form-message");
+        const problemData = {
 
-        messageElement.textContent = message;
+            category: document.getElementById("category").value,
 
-        messageElement.style.display = "block";
+            description: document.getElementById("description").value,
+
+            device: document.getElementById("device").value,
+
+            duration: document.getElementById("duration").value,
+
+            language: currentLanguage,
+
+            createdAt: new Date().toISOString()
+
+        };
+
+        // Save problem information
+
+        localStorage.setItem(
+            "fixflow-problem",
+            JSON.stringify(problemData)
+        );
+
+        // Move to diagnosis page
+
+        window.location.href = "diagnosis.html";
 
     });
 
