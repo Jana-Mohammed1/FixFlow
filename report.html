@@ -8,11 +8,13 @@
 
     <title>Report a Problem | FixFlow</title>
 
+    <!-- IBM Plex Sans Arabic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -25,14 +27,19 @@
     </a>
 
     <nav>
-        <a href="index.html" id="nav-home">Home</a>
+
+        <a href="index.html" id="nav-home">
+            Home
+        </a>
 
         <button
             class="language"
+            id="language-toggle"
             type="button"
-            onclick="toggleLanguage()">
+            aria-label="Change language">
             عربي
         </button>
+
     </nav>
 
 </header>
@@ -193,6 +200,9 @@
 
                 </button>
 
+
+                <!-- Form Message -->
+
                 <p
                     id="form-message"
                     class="form-message"
@@ -215,259 +225,349 @@
 
 <script>
 
-    let currentLanguage =
-        localStorage.getItem("fixflowLanguage") || "en";
+// =========================================
+// FIXFLOW LANGUAGE SYSTEM
+// =========================================
 
+// Shared language storage key
 
-    const translations = {
+const LANGUAGE_KEY = "fixflow-language";
 
-        en: {
+let currentLanguage = "en";
 
-            "nav-home": "Home",
 
-            "report-tag": "PROBLEM SUBMISSION",
+const translations = {
 
-            "report-title":
-                "Let's understand your problem.",
+    en: {
 
-            "report-intro":
-                "Tell us a little about what's happening. We'll guide you through the next steps.",
+        "nav-home":
+            "Home",
 
-            "category-label":
-                "1. What type of problem are you facing?",
+        "report-tag":
+            "PROBLEM SUBMISSION",
 
-            "category-placeholder":
-                "Select a category",
+        "report-title":
+            "Let's understand your problem.",
 
-            "option-network":
-                "Internet & Network",
+        "report-intro":
+            "Tell us a little about what's happening. We'll guide you through the next steps.",
 
-            "option-hardware":
-                "Devices & Hardware",
+        "category-label":
+            "1. What type of problem are you facing?",
 
-            "option-software":
-                "Software & Applications",
+        "category-placeholder":
+            "Select a category",
 
-            "option-other":
-                "Other Technical Issues",
+        "option-network":
+            "Internet & Network",
 
-            "description-label":
-                "2. Describe your problem",
+        "option-hardware":
+            "Devices & Hardware",
 
-            "description-placeholder":
-                "Describe what happened...",
+        "option-software":
+            "Software & Applications",
 
-            "device-label":
-                "3. Which device is affected?",
+        "option-other":
+            "Other Technical Issues",
 
-            "device-placeholder":
-                "Select your device",
+        "description-label":
+            "2. Describe your problem",
 
-            "device-computer":
-                "Computer / Laptop",
+        "description-placeholder":
+            "Describe what happened...",
 
-            "device-phone":
-                "Smartphone / Tablet",
+        "device-label":
+            "3. Which device is affected?",
 
-            "device-router":
-                "Router / Network Device",
+        "device-placeholder":
+            "Select your device",
 
-            "device-other":
-                "Other",
+        "device-computer":
+            "Computer / Laptop",
 
-            "duration-label":
-                "4. When did the problem start?",
+        "device-phone":
+            "Smartphone / Tablet",
 
-            "duration-placeholder":
-                "Select an answer",
+        "device-router":
+            "Router / Network Device",
 
-            "duration-now":
-                "Just now",
+        "device-other":
+            "Other",
 
-            "duration-today":
-                "Earlier today",
+        "duration-label":
+            "4. When did the problem start?",
 
-            "duration-days":
-                "A few days ago",
+        "duration-placeholder":
+            "Select an answer",
 
-            "duration-week":
-                "More than a week ago",
+        "duration-now":
+            "Just now",
 
-            "continue-button":
-                "Continue →",
+        "duration-today":
+            "Earlier today",
 
-            "form-message":
-                "This is a front-end prototype. Your information has not been submitted yet.",
+        "duration-days":
+            "A few days ago",
 
-            "footer":
-                "© 2026 FixFlow. All rights reserved."
+        "duration-week":
+            "More than a week ago",
 
-        },
+        "continue-button":
+            "Continue →",
 
+        "form-message":
+            "This is a front-end prototype. Your information has not been submitted yet.",
 
-        ar: {
+        "footer":
+            "© 2026 FixFlow. All rights reserved."
 
-            "nav-home":
-                "الرئيسية",
+    },
 
-            "report-tag":
-                "تقديم مشكلة",
 
-            "report-title":
-                "دعنا نفهم مشكلتك.",
+    ar: {
 
-            "report-intro":
-                "أخبرنا قليلًا عمّا تواجهه، وسنرشدك إلى الخطوات التالية.",
+        "nav-home":
+            "الرئيسية",
 
-            "category-label":
-                "1. ما نوع المشكلة التي تواجهها؟",
+        "report-tag":
+            "تقديم مشكلة",
 
-            "category-placeholder":
-                "اختر نوع المشكلة",
+        "report-title":
+            "دعنا نفهم مشكلتك.",
 
-            "option-network":
-                "الإنترنت والشبكات",
+        "report-intro":
+            "أخبرنا قليلًا عمّا تواجهه، وسنرشدك إلى الخطوات التالية.",
 
-            "option-hardware":
-                "الأجهزة والمكونات المادية",
+        "category-label":
+            "1. ما نوع المشكلة التي تواجهها؟",
 
-            "option-software":
-                "البرامج والتطبيقات",
+        "category-placeholder":
+            "اختر نوع المشكلة",
 
-            "option-other":
-                "مشكلات تقنية أخرى",
+        "option-network":
+            "الإنترنت والشبكات",
 
-            "description-label":
-                "2. صف المشكلة التي تواجهها",
+        "option-hardware":
+            "الأجهزة والمكونات المادية",
 
-            "description-placeholder":
-                "اشرح ما الذي حدث...",
+        "option-software":
+            "البرامج والتطبيقات",
 
-            "device-label":
-                "3. ما الجهاز المتأثر بالمشكلة؟",
+        "option-other":
+            "مشكلات تقنية أخرى",
 
-            "device-placeholder":
-                "اختر نوع الجهاز",
+        "description-label":
+            "2. صف المشكلة التي تواجهها",
 
-            "device-computer":
-                "كمبيوتر / لابتوب",
+        "description-placeholder":
+            "اشرح ما الذي حدث...",
 
-            "device-phone":
-                "هاتف ذكي / جهاز لوحي",
+        "device-label":
+            "3. ما الجهاز المتأثر بالمشكلة؟",
 
-            "device-router":
-                "جهاز التوجيه (Router) / جهاز شبكي",
+        "device-placeholder":
+            "اختر نوع الجهاز",
 
-            "device-other":
-                "جهاز آخر",
+        "device-computer":
+            "كمبيوتر / لابتوب",
 
-            "duration-label":
-                "4. متى بدأت المشكلة؟",
+        "device-phone":
+            "هاتف ذكي / جهاز لوحي",
 
-            "duration-placeholder":
-                "اختر الإجابة",
+        "device-router":
+            "جهاز التوجيه (Router) / جهاز شبكي",
 
-            "duration-now":
-                "منذ قليل",
+        "device-other":
+            "جهاز آخر",
 
-            "duration-today":
-                "في وقت سابق اليوم",
+        "duration-label":
+            "4. متى بدأت المشكلة؟",
 
-            "duration-days":
-                "منذ عدة أيام",
+        "duration-placeholder":
+            "اختر الإجابة",
 
-            "duration-week":
-                "منذ أكثر من أسبوع",
+        "duration-now":
+            "منذ قليل",
 
-            "continue-button":
-                "متابعة ←",
+        "duration-today":
+            "في وقت سابق اليوم",
 
-            "form-message":
-                "هذه نسخة تجريبية للواجهة فقط. لم يتم إرسال بياناتك أو حفظها بعد.",
+        "duration-days":
+            "منذ عدة أيام",
 
-            "footer":
-                "© 2026 FixFlow. جميع الحقوق محفوظة."
+        "duration-week":
+            "منذ أكثر من أسبوع",
 
-        }
+        "continue-button":
+            "متابعة ←",
 
-    };
+        "form-message":
+            "هذه نسخة تجريبية للواجهة فقط. لم يتم إرسال بياناتك أو حفظها بعد.",
 
+        "footer":
+            "© 2026 FixFlow. جميع الحقوق محفوظة."
 
-    function setLanguage(language) {
+    }
 
-        currentLanguage = language;
+};
 
-        localStorage.setItem("fixflowLanguage", language);
 
-        document.documentElement.lang = language;
+// =========================================
+// CHANGE WEBSITE LANGUAGE
+// =========================================
 
-        document.documentElement.dir =
-            language === "ar" ? "rtl" : "ltr";
+function setLanguage(language) {
 
+    if (!translations[language]) {
+        return;
+    }
 
-        Object.entries(translations[language]).forEach(
-            ([id, value]) => {
+    currentLanguage = language;
 
-                const element =
-                    document.getElementById(id);
+    // Save selected language for all pages
 
-                if (id === "description-placeholder") {
+    localStorage.setItem(LANGUAGE_KEY, language);
 
-                    document.getElementById("description").placeholder = value;
 
-                } else if (id === "form-message") {
+    // Change language and direction
 
-                    return;
+    document.documentElement.lang = language;
 
-                } else if (element) {
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
 
-                    element.textContent = value;
 
-                }
+    // Update browser tab title
+
+    document.title = language === "ar"
+        ? "الإبلاغ عن مشكلة | FixFlow"
+        : "Report a Problem | FixFlow";
+
+
+    // Translate page elements
+
+    Object.entries(translations[language]).forEach(
+        ([id, value]) => {
+
+            const element =
+                document.getElementById(id);
+
+            // Description placeholder
+
+            if (id === "description-placeholder") {
+
+                document.getElementById("description").placeholder = value;
+
+                return;
+            }
+
+            // Form message
+
+            if (id === "form-message") {
+
+                return;
+            }
+
+            // Other elements
+
+            if (element) {
+
+                element.textContent = value;
 
             }
-        );
+
+        }
+    );
 
 
-        document.querySelector(".language").textContent =
-            language === "ar" ? "English" : "عربي";
+    // Update language button
+
+    const languageButton =
+        document.getElementById("language-toggle");
+
+    languageButton.textContent =
+        language === "ar" ? "English" : "عربي";
+
+    languageButton.setAttribute(
+        "aria-label",
+        language === "ar"
+            ? "Change language to English"
+            : "Change language to Arabic"
+    );
+
+
+    // Update form message if it is already visible
+
+    const messageElement =
+        document.getElementById("form-message");
+
+    if (messageElement.style.display !== "none") {
+
+        messageElement.textContent =
+            translations[language]["form-message"];
 
     }
 
-
-    function toggleLanguage() {
-
-        const newLanguage =
-            currentLanguage === "en" ? "ar" : "en";
-
-        setLanguage(newLanguage);
-
-    }
+}
 
 
-    // Form Submission
+// =========================================
+// TOGGLE LANGUAGE
+// =========================================
 
-    document.getElementById("problem-form")
-        .addEventListener("submit", function(event) {
+function toggleLanguage() {
 
-            event.preventDefault();
+    const newLanguage =
+        currentLanguage === "en" ? "ar" : "en";
 
-            const message =
-                translations[currentLanguage]["form-message"];
+    setLanguage(newLanguage);
 
-            const messageElement =
-                document.getElementById("form-message");
-
-            messageElement.textContent = message;
-
-            messageElement.style.display = "block";
-
-        });
+}
 
 
-    // Set saved language when page loads
+// =========================================
+// FORM SUBMISSION
+// =========================================
 
-    setLanguage(currentLanguage);
+document.getElementById("problem-form")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const message =
+            translations[currentLanguage]["form-message"];
+
+        const messageElement =
+            document.getElementById("form-message");
+
+        messageElement.textContent = message;
+
+        messageElement.style.display = "block";
+
+    });
+
+
+// =========================================
+// INITIALIZE WEBSITE
+// =========================================
+
+// Language button
+
+const languageButton =
+    document.getElementById("language-toggle");
+
+languageButton.addEventListener(
+    "click",
+    toggleLanguage
+);
+
+
+// Load previously selected language
+
+const savedLanguage =
+    localStorage.getItem(LANGUAGE_KEY) || "en";
+
+setLanguage(savedLanguage);
 
 </script>
 
