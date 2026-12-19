@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnosis Questions | FixFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .questions-section {
+            padding: 75px 20px;
+            min-height: 75vh;
+        }
+
+        .questions-container {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .question-card {
+            background: #F8F6FC;
+            border: 1px solid #DCD6E9;
+            padding: 30px;
+            border-radius: 18px;
+            margin-top: 30px;
+        }
+
+        .question-options {
+            display: grid;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .option-button {
+            padding: 17px;
+            border: 2px solid #DCD6E9;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: #302F3B;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            text-align: start;
+            transition: 0.2s;
+        }
+
+        .option-button:hover {
+            border-color: #9485BC;
+            background: #E8E4F1;
+        }
+
+        .option-button.selected {
+            border-color: #78699F;
+            background: #E8E4F1;
+        }
+
+        .question-progress {
+            height: 8px;
+            background: #E8E4F1;
+            border-radius: 20px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+
+        .question-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #9485BC;
+            transition: 0.3s;
+        }
+
+        .question-counter {
+            color: #777584;
+            font-size: 14px;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .question-actions button {
+            flex: 1;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .back-button {
+            padding: 14px;
+            border: 1px solid #DCD6E9;
+            border-radius: 10px;
+            background: transparent;
+            color: #302F3B;
+        }
+
+        .question-message {
+            margin-top: 20px;
+            color: #78699F;
+        }
+
+        @media(max-width: 600px) {
+            .question-card {
+                padding: 22px;
+            }
+
+            .question-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo" style="text-decoration:none;">
+        Fix<span>Flow.</span>
+    </a>
+
+    <nav>
+        <a href="index.html" id="nav-home">Home</a>
+
+        <button class="language" id="language-toggle" type="button">
+            عربي
+        </button>
+    </nav>
+</header>
+
+<main>
+
+<section class="questions-section">
+
+<div class="questions-container">
+
+    <div class="tag" id="question-tag">
+        DIAGNOSIS IN PROGRESS
+    </div>
+
+    <h1 id="page-title">
+        Let's investigate the problem.
+    </h1>
+
+    <p id="page-intro">
+        Answer the following questions to help identify the cause.
+    </p>
+
+    <div class="question-progress">
+        <div class="question-progress-fill" id="progress-fill"></div>
+    </div>
+
+    <p class="question-counter" id="question-counter"></p>
+
+    <div class="question-card">
+
+        <h2 id="question-title"></h2>
+
+        <div class="question-options" id="question-options"></div>
+
+        <p class="question-message" id="question-message"></p>
+
+        <div class="question-actions">
+
+            <button class="back-button" id="back-button" type="button">
+                Back
+            </button>
+
+            <button class="btn primary" id="next-button" type="button">
+                Next →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer id="footer">
+    © 2026 FixFlow. All rights reserved.
+</footer>
+
+
+<script>
+
+// =========================================
+// STORAGE
+// =========================================
+
+const LANGUAGE_KEY = "fixflow-language";
+const PROBLEM_KEY = "fixflow-problem";
+const LEVEL_KEY = "fixflow-diagnosis-level";
+const ANSWERS_KEY = "fixflow-diagnosis-answers";
+
+let language = localStorage.getItem(LANGUAGE_KEY) || "en";
+
+const problem = JSON.parse(
+    localStorage.getItem(PROBLEM_KEY) || "null"
+);
+
+const level = localStorage.getItem(LEVEL_KEY);
+
+
+// =========================================
+// TRANSLATIONS
+// =========================================
+
+const translations = {
+
+    en: {
+        home: "Home",
+        tag: "DIAGNOSIS IN PROGRESS",
+        title: "Let's investigate the problem.",
+        intro: "Answer the following questions to help identify the cause.",
+        question: "Question",
+        next: "Next →",
+        back: "Back",
+        finish: "Finish",
+        choose: "Please select an answer.",
+        missing: "Problem information or diagnosis level is missing.",
+        q1: "Are other devices connected to the same network?",
+        q2: "Does the internet work on those devices?",
+        q3: "What connection are you currently using?",
+        q4: "Can you restart the router?",
+        yes: "Yes",
+        no: "No",
+        sometimes: "Sometimes",
+        wifi: "Wi-Fi",
+        ethernet: "Ethernet cable",
+        footer: "© 2026 FixFlow. All rights reserved."
+    },
+
+    ar: {
+        home: "الرئيسية",
+        tag: "التشخيص قيد التنفيذ",
+        title: "لنبدأ بفحص المشكلة.",
+        intro: "أجب عن الأسئلة التالية لمساعدتنا في تحديد السبب.",
+        question: "السؤال",
+        next: "التالي ←",
+        back: "السابق",
+        finish: "إنهاء",
+        choose: "يرجى اختيار إجابة.",
+        missing: "بيانات المشكلة أو مستوى التشخيص غير موجودة.",
+        q1: "هل توجد أجهزة أخرى متصلة بالشبكة نفسها؟",
+        q2: "هل يعمل الإنترنت على تلك الأجهزة؟",
+        q3: "ما نوع الاتصال الذي تستخدمه حاليًا؟",
+        q4: "هل يمكنك إعادة تشغيل جهاز التوجيه (الراوتر)؟",
+        yes: "نعم",
+        no: "لا",
+        sometimes: "أحيانًا",
+        wifi: "واي فاي",
+        ethernet: "كابل إيثرنت",
+        footer: "© 2026 FixFlow. جميع الحقوق محفوظة."
+    }
+
+};
+
+
+// =========================================
+// QUESTIONS
+// =========================================
+
+const questions = [
+
+    {
+        id: "other_devices",
+        title: "q1",
+        options: [
+            { value: "yes", label: "yes" },
+            { value: "no", label: "no" }
+        ]
+    },
+
+    {
+        id: "internet_other_devices",
+        title: "q2",
+        options: [
+            { value: "yes", label: "yes" },
+            { value: "no", label: "no" },
+            { value: "sometimes", label: "sometimes" }
+        ]
+    },
+
+    {
+        id: "connection_type",
+        title: "q3",
+        options: [
+            { value: "wifi", label: "wifi" },
+            { value: "ethernet", label: "ethernet" }
+        ]
+    },
+
+    {
+        id: "restart_router",
+        title: "q4",
+        options: [
+            { value: "yes", label: "yes" },
+            { value: "no", label: "no" }
+        ]
+    }
+
+];
+
+
+// =========================================
+// STATE
+// =========================================
+
+let currentQuestion = 0;
+
+let answers = JSON.parse(
+    localStorage.getItem(ANSWERS_KEY) || "{}"
+);
+
+let selectedAnswer = null;
+
+
+// =========================================
+// DISPLAY QUESTION
+// =========================================
+
+function renderQuestion() {
+
+    const t = translations[language];
+
+    const question = questions[currentQuestion];
+
+    document.getElementById("question-title").textContent =
+        t[question.title];
+
+    document.getElementById("question-counter").textContent =
+        `${t.question} ${currentQuestion + 1} / ${questions.length}`;
+
+    document.getElementById("progress-fill").style.width =
+        ((currentQuestion + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question-options").innerHTML = "";
+
+    selectedAnswer = answers[question.id] || null;
+
+    question.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "option-button";
+
+        button.textContent = t[option.label];
+
+        if (selectedAnswer === option.value) {
+            button.classList.add("selected");
+        }
+
+        button.addEventListener("click", () => {
+
+            selectedAnswer = option.value;
+
+            document.querySelectorAll(".option-button")
+                .forEach(item => item.classList.remove("selected"));
+
+            button.classList.add("selected");
+
+        });
+
+        document.getElementById("question-options")
+            .appendChild(button);
+
+    });
+
+    document.getElementById("back-button").disabled =
+        currentQuestion === 0;
+
+    document.getElementById("next-button").textContent =
+        currentQuestion === questions.length - 1
+            ? t.finish
+            : t.next;
+
+    document.getElementById("question-message").textContent = "";
+
+}
+
+
+// =========================================
+// NEXT QUESTION
+// =========================================
+
+document.getElementById("next-button")
+    .addEventListener("click", function() {
+
+        const t = translations[language];
+
+        if (!selectedAnswer) {
+
+            document.getElementById("question-message")
+                .textContent = t.choose;
+
+            return;
+
+        }
+
+        answers[questions[currentQuestion].id] = selectedAnswer;
+
+        localStorage.setItem(
+            ANSWERS_KEY,
+            JSON.stringify(answers)
+        );
+
+        if (currentQuestion < questions.length - 1) {
+
+            currentQuestion++;
+
+            renderQuestion();
+
+        } else {
+
+            document.getElementById("question-title").textContent =
+                language === "ar"
+                    ? "اكتملت مرحلة الأسئلة الأولية."
+                    : "Initial questions completed.";
+
+            document.getElementById("question-options").innerHTML = "";
+
+            document.getElementById("question-counter").textContent = "";
+
+            document.getElementById("progress-fill").style.width = "100%";
+
+            document.getElementById("question-message").textContent =
+                language === "ar"
+                    ? "تم حفظ إجاباتك. سننتقل في الخطوة القادمة إلى تحليل النتائج."
+                    : "Your answers have been saved. Next, we will analyze the results.";
+
+            document.getElementById("next-button").style.display = "none";
+
+            document.getElementById("back-button").style.display = "none";
+
+        }
+
+    });
+
+
+// =========================================
+// BACK
+// =========================================
+
+document.getElementById("back-button")
+    .addEventListener("click", function() {
+
+        if (currentQuestion > 0) {
+
+            currentQuestion--;
+
+            renderQuestion();
+
+        }
+
+    });
+
+
+// =========================================
+// LANGUAGE
+// =========================================
+
+function setLanguage(newLanguage) {
+
+    language = newLanguage;
+
+    localStorage.setItem(LANGUAGE_KEY, language);
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("nav-home").textContent =
+        translations[language].home;
+
+    document.getElementById("question-tag").textContent =
+        translations[language].tag;
+
+    document.getElementById("page-title").textContent =
+        translations[language].title;
+
+    document.getElementById("page-intro").textContent =
+        translations[language].intro;
+
+    document.getElementById("footer").textContent =
+        translations[language].footer;
+
+    document.getElementById("language-toggle").textContent =
+        language === "ar" ? "English" : "عربي";
+
+    renderQuestion();
+
+}
+
+document.getElementById("language-toggle")
+    .addEventListener("click", function() {
+
+        setLanguage(language === "en" ? "ar" : "en");
+
+    });
+
+
+// =========================================
+// INITIALIZE
+// =========================================
+
+if (!problem || !level) {
+
+    document.getElementById("question-title").textContent =
+        translations[language].missing;
+
+    document.getElementById("question-options").innerHTML = "";
+
+    document.getElementById("next-button").disabled = true;
+
+} else {
+
+    setLanguage(language);
+
+}
+
+</script>
+
+</body>
+</html>
