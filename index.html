@@ -13,6 +13,7 @@
     <!-- IBM Plex Sans Arabic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Main CSS -->
@@ -22,6 +23,7 @@
 <body>
 
 <header>
+
     <div class="logo">Fix<span>Flow.</span></div>
 
     <nav>
@@ -37,7 +39,9 @@
             عربي
         </button>
     </nav>
+
 </header>
+
 
 <main>
 
@@ -206,7 +210,12 @@
 // FIXFLOW LANGUAGE SYSTEM
 // =========================================
 
+// Shared language storage key
+
+const LANGUAGE_KEY = "fixflow-language";
+
 let currentLanguage = "en";
+
 
 const translations = {
 
@@ -376,7 +385,10 @@ function setLanguage(language) {
 
     currentLanguage = language;
 
-    const languageContent = translations[language];
+    // Save selected language for all pages
+
+    localStorage.setItem(LANGUAGE_KEY, language);
+
 
     // Change language and direction
 
@@ -384,6 +396,7 @@ function setLanguage(language) {
 
     document.documentElement.dir =
         language === "ar" ? "rtl" : "ltr";
+
 
     // Update browser tab title
 
@@ -394,7 +407,7 @@ function setLanguage(language) {
 
     // Translate all page elements
 
-    Object.entries(languageContent).forEach(
+    Object.entries(translations[language]).forEach(
         ([id, text]) => {
 
             const element = document.getElementById(id);
@@ -451,9 +464,13 @@ languageButton.addEventListener(
     toggleLanguage
 );
 
-// Default language
 
-setLanguage("en");
+// Load previously selected language
+
+const savedLanguage =
+    localStorage.getItem(LANGUAGE_KEY) || "en";
+
+setLanguage(savedLanguage);
 
 </script>
 
