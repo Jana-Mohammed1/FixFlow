@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -53,12 +52,14 @@
             transition: 0.2s;
         }
 
-        .option-button:hover {
+        .option-button:hover,
+        .verification-button:hover {
             border-color: #9485BC;
             background: #E8E4F1;
         }
 
-        .option-button.selected {
+        .option-button.selected,
+        .verification-button.selected {
             border-color: #78699F;
             background: #E8E4F1;
         }
@@ -137,6 +138,89 @@
             margin-top: 20px;
         }
 
+        /* SOLUTION VERIFICATION */
+
+        .verification-section {
+            margin-top: 25px;
+            padding: 22px;
+            background: #F0EDF8;
+            border: 1px solid #DCD6E9;
+            border-radius: 14px;
+            line-height: 2;
+        }
+
+        .verification-section h3 {
+            margin-bottom: 8px;
+        }
+
+        .verification-section p {
+            margin: 0;
+        }
+
+        .verification-options {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .verification-button {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #DCD6E9;
+            border-radius: 10px;
+            background: #FFFFFF;
+            color: #302F3B;
+            font-family: inherit;
+            font-size: 16px;
+            text-align: start;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .summary-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #78699F;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .summary-button:hover {
+            background: #665783;
+        }
+
+        .summary-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            padding: 22px;
+            margin-top: 20px;
+            background: #E8E4F1;
+            border-radius: 14px;
+            line-height: 2;
+        }
+
+        .success-message h3 {
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            margin: 0;
+        }
+
+        .saved-message {
+            color: #78699F;
+            margin-top: 15px;
+            line-height: 2;
+        }
+
         @media(max-width: 600px) {
             .question-card {
                 padding: 22px;
@@ -197,6 +281,12 @@
 
         <div id="result-container"></div>
 
+        <div id="verification-container"></div>
+
+        <div id="additional-diagnosis-container"></div>
+
+        <div id="diagnosis-summary-container"></div>
+
         <p class="question-message" id="question-message"></p>
 
         <div class="question-actions">
@@ -234,23 +324,49 @@ const LANGUAGE_KEY = "fixflow-language";
 const PROBLEM_KEY = "fixflow-problem";
 const LEVEL_KEY = "fixflow-diagnosis-level";
 const ANSWERS_KEY = "fixflow-diagnosis-answers";
+const HISTORY_KEY = "fixflow-diagnosis-history";
 
 let language = localStorage.getItem(LANGUAGE_KEY) || "en";
 
-const problem = JSON.parse(
-    localStorage.getItem(PROBLEM_KEY) || "null"
-);
+let problem = null;
+
+try {
+    problem = JSON.parse(
+        localStorage.getItem(PROBLEM_KEY) || "null"
+    );
+} catch (error) {
+    problem = null;
+}
 
 const level = localStorage.getItem(LEVEL_KEY);
 
-let answers = JSON.parse(
-    localStorage.getItem(ANSWERS_KEY) || "{}"
-);
+let answers = {};
+
+try {
+    answers = JSON.parse(
+        localStorage.getItem(ANSWERS_KEY) || "{}"
+    );
+
+    if (!answers || typeof answers !== "object") {
+        answers = {};
+    }
+
+} catch (error) {
+    answers = {};
+}
 
 let history = [];
 let currentQuestion = "other_devices";
 let selectedAnswer = null;
-let finished = false;
+
+let stage = "questions";
+
+let currentResult = null;
+let verificationAnswer = null;
+let additionalAnswer = null;
+
+let diagnosisCompleted = false;
+let recordSaved = false;
 
 
 // =========================================
@@ -267,14 +383,18 @@ const translations = {
         question: "Question",
         next: "Next →",
         back: "Back",
+
         choose: "Please select an answer.",
         missing: "Problem information or diagnosis level is missing.",
         unsupported: "This diagnosis level is not available yet. Please select Basic.",
+
         resultTitle: "Initial Diagnosis Results",
         resultIntro: "Based on your answers, here are the possible causes and recommended next steps.",
         causeTitle: "Possible cause",
         solutionTitle: "Recommended next steps",
+
         disclaimer: "This is an initial assessment, not a confirmed technical diagnosis.",
+
         q1: "Are other devices connected to the same network?",
         q2: "Does the internet work on those devices?",
         q3: "Is your device connected to Wi-Fi?",
@@ -282,19 +402,53 @@ const translations = {
         q5: "Have you restarted your router?",
         q6: "Have you restarted your device?",
         q7: "Can you reconnect to the Wi-Fi network?",
+
         yes: "Yes",
         no: "No",
         sometimes: "Sometimes",
+
         cause_router: "The problem may be related to the router or internet service.",
         cause_device: "The issue may be limited to the affected device.",
         cause_wifi: "The Wi-Fi connection or router wireless signal may be unavailable.",
         cause_connection: "The device may not be properly connected to the network.",
         cause_unknown: "More information is needed to identify the possible cause.",
+
         solution_router: "Restart the router safely. Wait for it to reconnect, then test the internet on more than one device. If the issue continues, contact your internet service provider.",
+
         solution_device: "Restart the affected device. Check its Wi-Fi settings and reconnect to the network. If other devices work normally but this one does not, the issue may be device-specific.",
+
         solution_wifi: "Check whether the router is powered on and its Wi-Fi indicator is active. Restart the router if appropriate. If the network name remains unavailable, contact your internet service provider.",
+
         solution_connect: "Open your device's Wi-Fi settings, select the correct network, and reconnect using the correct password. If it still fails, restart the device.",
+
         solution_unknown: "Check the router status, confirm the network connection, and gather more details before making a technical conclusion.",
+
+        verificationTitle: "Was the problem resolved?",
+        verificationIntro: "Try the recommended steps, then tell us what happened.",
+        verificationYes: "Yes, the problem is resolved.",
+        verificationNo: "No, the problem is still happening.",
+
+        successTitle: "Problem Resolved!",
+        successText: "Great! Your diagnosis session has been completed.",
+
+        additionalTitle: "Let's investigate further.",
+        additionalIntro: "The recommended steps did not resolve the issue. Let's check one more thing.",
+        additionalQ: "After restarting your device, does the internet connection work?",
+        additionalYes: "Yes, the connection works.",
+        additionalNo: "No, the connection still does not work.",
+
+        additionalSuccess: "The connection is working now. Your additional check indicates that the problem may have been resolved.",
+        additionalRecommendation: "The issue may require further network or device investigation. Check the device network settings and consider contacting technical support.",
+
+        summaryTitle: "Diagnosis Summary",
+        saveRecord: "Save Diagnosis Record",
+        saved: "Your diagnosis record has been saved on this device.",
+        saveError: "Unable to save the record. Storage may be full.",
+        saveFirst: "Please complete the diagnosis before saving.",
+
+        statusResolved: "Resolved",
+        statusUnresolved: "Not resolved",
+
         footer: "© 2026 FixFlow. All rights reserved."
     },
 
@@ -306,14 +460,18 @@ const translations = {
         question: "السؤال",
         next: "التالي ←",
         back: "السابق",
+
         choose: "يرجى اختيار إجابة.",
         missing: "بيانات المشكلة أو مستوى التشخيص غير موجودة.",
         unsupported: "نعمل حاليًا على تطوير هذا المستوى من التشخيص. يرجى اختيار Basic.",
+
         resultTitle: "نتائج التشخيص الأولية",
         resultIntro: "بناءً على إجاباتك، هذه الأسباب المحتملة والخطوات المقترحة.",
         causeTitle: "السبب المحتمل",
         solutionTitle: "الخطوات المقترحة",
+
         disclaimer: "هذا تقييم أولي وليس تشخيصًا تقنيًا مؤكدًا.",
+
         q1: "هل توجد أجهزة أخرى متصلة بالشبكة نفسها؟",
         q2: "هل يعمل الإنترنت على تلك الأجهزة؟",
         q3: "هل جهازك متصل بشبكة Wi-Fi؟",
@@ -321,19 +479,53 @@ const translations = {
         q5: "هل سبق أن أعدت تشغيل جهاز التوجيه (الراوتر)؟",
         q6: "هل سبق أن أعدت تشغيل جهازك؟",
         q7: "هل تستطيع إعادة الاتصال بشبكة Wi-Fi؟",
+
         yes: "نعم",
         no: "لا",
         sometimes: "أحيانًا",
+
         cause_router: "قد تكون المشكلة مرتبطة بالراوتر أو بخدمة الإنترنت.",
         cause_device: "قد تكون المشكلة محصورة في الجهاز المتأثر.",
         cause_wifi: "قد تكون المشكلة في اتصال Wi-Fi أو في بث الشبكة اللاسلكية من الراوتر.",
         cause_connection: "قد لا يكون الجهاز متصلًا بالشبكة بالشكل الصحيح.",
         cause_unknown: "نحتاج إلى معلومات إضافية لتحديد السبب المحتمل.",
+
         solution_router: "أعد تشغيل الراوتر بطريقة آمنة، وانتظر حتى يستعيد اتصاله، ثم اختبر الإنترنت على أكثر من جهاز. إذا استمرت المشكلة، تواصل مع مزود خدمة الإنترنت.",
+
         solution_device: "أعد تشغيل الجهاز المتأثر، وافحص إعدادات Wi-Fi ثم أعد الاتصال بالشبكة. إذا كانت بقية الأجهزة تعمل بشكل طبيعي، فقد تكون المشكلة خاصة بهذا الجهاز.",
+
         solution_wifi: "تأكد من تشغيل الراوتر وظهور مؤشر Wi-Fi. أعد تشغيله إذا كان ذلك مناسبًا. إذا استمر اختفاء اسم الشبكة، تواصل مع مزود الخدمة.",
+
         solution_connect: "افتح إعدادات Wi-Fi في جهازك، واختر الشبكة الصحيحة، ثم أعد الاتصال باستخدام كلمة المرور الصحيحة. إذا لم ينجح ذلك، أعد تشغيل الجهاز.",
+
         solution_unknown: "افحص حالة الراوتر وتأكد من الاتصال بالشبكة، واجمع معلومات إضافية قبل تحديد السبب.",
+
+        verificationTitle: "هل تم حل المشكلة؟",
+        verificationIntro: "جرّب الخطوات المقترحة، ثم أخبرنا بالنتيجة.",
+        verificationYes: "نعم، تم حل المشكلة.",
+        verificationNo: "لا، ما زالت المشكلة مستمرة.",
+
+        successTitle: "تم حل المشكلة!",
+        successText: "رائع! اكتملت جلسة التشخيص بنجاح.",
+
+        additionalTitle: "لنواصل فحص المشكلة.",
+        additionalIntro: "الخطوات المقترحة لم تحل المشكلة. دعنا نتحقق من نقطة إضافية.",
+        additionalQ: "بعد إعادة تشغيل جهازك، هل يعمل اتصال الإنترنت؟",
+        additionalYes: "نعم، الاتصال يعمل.",
+        additionalNo: "لا، ما زال الاتصال لا يعمل.",
+
+        additionalSuccess: "الاتصال يعمل الآن. تشير نتيجة الفحص الإضافي إلى احتمال حل المشكلة.",
+        additionalRecommendation: "قد تحتاج المشكلة إلى فحص إضافي للشبكة أو الجهاز. افحص إعدادات اتصال الجهاز، وفكّر في التواصل مع الدعم الفني.",
+
+        summaryTitle: "ملخص التشخيص",
+        saveRecord: "حفظ سجل التشخيص",
+        saved: "تم حفظ سجل التشخيص على هذا الجهاز.",
+        saveError: "تعذر حفظ السجل. قد تكون مساحة التخزين ممتلئة.",
+        saveFirst: "يرجى إكمال التشخيص قبل الحفظ.",
+
+        statusResolved: "تم الحل",
+        statusUnresolved: "لم تُحل المشكلة",
+
         footer: "© 2026 FixFlow. جميع الحقوق محفوظة."
     }
 
@@ -427,15 +619,40 @@ function getNextQuestion(id, answer) {
 
 
 // =========================================
+// CLEAR DISPLAY AREAS
+// =========================================
+
+function clearStageContainers() {
+
+    document.getElementById("question-options").innerHTML = "";
+
+    document.getElementById("result-container").innerHTML = "";
+
+    document.getElementById("verification-container").innerHTML = "";
+
+    document.getElementById("additional-diagnosis-container").innerHTML = "";
+
+    document.getElementById("diagnosis-summary-container").innerHTML = "";
+
+    document.getElementById("question-message").textContent = "";
+
+}
+
+
+// =========================================
 // DISPLAY QUESTION
 // =========================================
 
 function renderQuestion() {
 
+    stage = "questions";
+
     const t = translations[language];
     const question = questions[currentQuestion];
 
     if (!question) return;
+
+    clearStageContainers();
 
     document.getElementById("question-title").textContent =
         t[question.title];
@@ -448,10 +665,6 @@ function renderQuestion() {
 
     const optionsContainer =
         document.getElementById("question-options");
-
-    optionsContainer.innerHTML = "";
-
-    document.getElementById("result-container").innerHTML = "";
 
     selectedAnswer = answers[currentQuestion] || null;
 
@@ -482,15 +695,12 @@ function renderQuestion() {
 
     });
 
-    document.getElementById("question-message").textContent = "";
-
+    document.getElementById("back-button").style.display = "";
     document.getElementById("back-button").disabled =
         history.length === 0;
 
-    document.getElementById("back-button").style.display = "";
-
     document.getElementById("next-button").style.display = "";
-
+    document.getElementById("next-button").disabled = false;
     document.getElementById("next-button").textContent = t.next;
 
 }
@@ -519,7 +729,7 @@ function saveAnswer() {
 document.getElementById("next-button")
     .addEventListener("click", function() {
 
-        if (finished) return;
+        if (stage !== "questions") return;
 
         const t = translations[language];
 
@@ -550,26 +760,6 @@ document.getElementById("next-button")
         } else {
 
             showResults();
-
-        }
-
-    });
-
-
-// =========================================
-// BACK
-// =========================================
-
-document.getElementById("back-button")
-    .addEventListener("click", function() {
-
-        if (history.length > 0) {
-
-            finished = false;
-
-            currentQuestion = history.pop();
-
-            renderQuestion();
 
         }
 
@@ -644,11 +834,13 @@ function analyzeAnswers() {
 
 function showResults() {
 
-    finished = true;
+    stage = "verification";
+
+    currentResult = analyzeAnswers();
 
     const t = translations[language];
 
-    const result = analyzeAnswers();
+    clearStageContainers();
 
     document.getElementById("question-title").textContent =
         t.resultTitle;
@@ -656,14 +848,10 @@ function showResults() {
     document.getElementById("question-counter").textContent =
         t.resultIntro;
 
-    document.getElementById("question-options").innerHTML = "";
-
     document.getElementById("progress-fill").style.width = "100%";
 
     const container =
         document.getElementById("result-container");
-
-    container.innerHTML = "";
 
     const causeSection = document.createElement("div");
     causeSection.className = "result-section";
@@ -672,7 +860,7 @@ function showResults() {
     causeTitle.textContent = t.causeTitle;
 
     const causeText = document.createElement("p");
-    causeText.textContent = t[result.cause];
+    causeText.textContent = t[currentResult.cause];
 
     causeSection.append(causeTitle, causeText);
 
@@ -683,7 +871,7 @@ function showResults() {
     solutionTitle.textContent = t.solutionTitle;
 
     const solutionText = document.createElement("p");
-    solutionText.textContent = t[result.solution];
+    solutionText.textContent = t[currentResult.solution];
 
     solutionSection.append(solutionTitle, solutionText);
 
@@ -695,12 +883,487 @@ function showResults() {
     document.getElementById("question-message").className =
         "disclaimer";
 
+    document.getElementById("back-button").style.display = "";
+    document.getElementById("back-button").disabled = false;
+
     document.getElementById("next-button").style.display = "none";
 
-    document.getElementById("back-button").disabled =
-        history.length === 0;
+    renderVerification();
 
 }
+
+
+// =========================================
+// SOLUTION VERIFICATION
+// =========================================
+
+function renderVerification() {
+
+    stage = "verification";
+
+    const t = translations[language];
+
+    const container = document.getElementById(
+        "verification-container"
+    );
+
+    container.innerHTML = "";
+
+    const section = document.createElement("div");
+    section.className = "verification-section";
+
+    const title = document.createElement("h3");
+    title.textContent = t.verificationTitle;
+
+    const intro = document.createElement("p");
+    intro.textContent = t.verificationIntro;
+
+    const options = document.createElement("div");
+    options.className = "verification-options";
+
+    const yesButton = document.createElement("button");
+
+    yesButton.type = "button";
+    yesButton.className = "verification-button";
+    yesButton.textContent = t.verificationYes;
+
+    const noButton = document.createElement("button");
+
+    noButton.type = "button";
+    noButton.className = "verification-button";
+    noButton.textContent = t.verificationNo;
+
+    yesButton.addEventListener("click", function() {
+
+        verificationAnswer = "yes";
+        additionalAnswer = null;
+
+        diagnosisCompleted = true;
+        recordSaved = false;
+
+        showCompletion();
+
+    });
+
+    noButton.addEventListener("click", function() {
+
+        verificationAnswer = "no";
+
+        additionalAnswer = null;
+
+        diagnosisCompleted = false;
+        recordSaved = false;
+
+        renderAdditionalDiagnosis();
+
+    });
+
+    options.append(yesButton, noButton);
+
+    section.append(title, intro, options);
+
+    container.appendChild(section);
+
+    document.getElementById("back-button").style.display = "";
+    document.getElementById("back-button").disabled = false;
+
+    document.getElementById("next-button").style.display = "none";
+
+}
+
+
+// =========================================
+// ADDITIONAL DIAGNOSIS
+// =========================================
+
+function renderAdditionalDiagnosis() {
+
+    stage = "additional";
+
+    const t = translations[language];
+
+    document.getElementById(
+        "verification-container"
+    ).innerHTML = "";
+
+    document.getElementById(
+        "additional-diagnosis-container"
+    ).innerHTML = "";
+
+    document.getElementById(
+        "diagnosis-summary-container"
+    ).innerHTML = "";
+
+    const container = document.getElementById(
+        "additional-diagnosis-container"
+    );
+
+    const section = document.createElement("div");
+
+    section.className = "verification-section";
+
+    const title = document.createElement("h3");
+    title.textContent = t.additionalTitle;
+
+    const intro = document.createElement("p");
+    intro.textContent = t.additionalIntro;
+
+    const question = document.createElement("p");
+    question.style.marginTop = "15px";
+    question.textContent = t.additionalQ;
+
+    const options = document.createElement("div");
+    options.className = "verification-options";
+
+    const yesButton = document.createElement("button");
+
+    yesButton.type = "button";
+    yesButton.className = "verification-button";
+    yesButton.textContent = t.additionalYes;
+
+    const noButton = document.createElement("button");
+
+    noButton.type = "button";
+    noButton.className = "verification-button";
+    noButton.textContent = t.additionalNo;
+
+    yesButton.addEventListener("click", function() {
+
+        additionalAnswer = "yes";
+
+        diagnosisCompleted = true;
+        recordSaved = false;
+
+        showCompletion();
+
+    });
+
+    noButton.addEventListener("click", function() {
+
+        additionalAnswer = "no";
+
+        diagnosisCompleted = true;
+        recordSaved = false;
+
+        showCompletion();
+
+    });
+
+    options.append(yesButton, noButton);
+
+    section.append(
+        title,
+        intro,
+        question,
+        options
+    );
+
+    container.appendChild(section);
+
+    document.getElementById("back-button").style.display = "";
+    document.getElementById("back-button").disabled = false;
+
+    document.getElementById("next-button").style.display = "none";
+
+}
+
+
+// =========================================
+// COMPLETION AND SUMMARY
+// =========================================
+
+function showCompletion() {
+
+    stage = "complete";
+
+    const t = translations[language];
+
+    document.getElementById(
+        "verification-container"
+    ).innerHTML = "";
+
+    document.getElementById(
+        "additional-diagnosis-container"
+    ).innerHTML = "";
+
+    document.getElementById(
+        "diagnosis-summary-container"
+    ).innerHTML = "";
+
+    const container = document.getElementById(
+        "diagnosis-summary-container"
+    );
+
+    const resolved =
+        verificationAnswer === "yes" ||
+        additionalAnswer === "yes";
+
+    const message = document.createElement("div");
+
+    message.className = "success-message";
+
+    const title = document.createElement("h3");
+
+    const description = document.createElement("p");
+
+    if (resolved) {
+
+        title.textContent = t.successTitle;
+
+        description.textContent =
+            verificationAnswer === "yes"
+                ? t.successText
+                : t.additionalSuccess;
+
+    } else {
+
+        title.textContent = t.additionalTitle;
+
+        description.textContent =
+            t.additionalRecommendation;
+
+    }
+
+    message.append(title, description);
+
+    container.appendChild(message);
+
+    renderSaveButton();
+
+    document.getElementById("question-title").textContent =
+        t.summaryTitle;
+
+    document.getElementById("question-counter").textContent =
+        resolved
+            ? t.statusResolved
+            : t.statusUnresolved;
+
+    document.getElementById("back-button").style.display = "";
+    document.getElementById("back-button").disabled = false;
+
+    document.getElementById("next-button").style.display = "none";
+
+}
+
+
+// =========================================
+// SAVE DIAGNOSIS RECORD
+// =========================================
+
+function saveDiagnosisRecord() {
+
+    if (!diagnosisCompleted || !currentResult) {
+        return false;
+    }
+
+    const resolved =
+        verificationAnswer === "yes" ||
+        additionalAnswer === "yes";
+
+    const record = {
+
+        id: "FF-" + Date.now(),
+
+        date: new Date().toISOString(),
+
+        problem: problem,
+
+        level: level,
+
+        answers: { ...answers },
+
+        diagnosis: { ...currentResult },
+
+        verification: verificationAnswer,
+
+        additionalCheck: additionalAnswer,
+
+        status: resolved
+            ? "resolved"
+            : "unresolved"
+
+    };
+
+    let records = [];
+
+    try {
+
+        records = JSON.parse(
+            localStorage.getItem(HISTORY_KEY) || "[]"
+        );
+
+        if (!Array.isArray(records)) {
+            records = [];
+        }
+
+        records.push(record);
+
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(records)
+        );
+
+        recordSaved = true;
+
+        return true;
+
+    } catch (error) {
+
+        alert(translations[language].saveError);
+
+        return false;
+
+    }
+
+}
+
+
+// =========================================
+// SAVE BUTTON
+// =========================================
+
+function renderSaveButton() {
+
+    const t = translations[language];
+
+    const container = document.getElementById(
+        "diagnosis-summary-container"
+    );
+
+    const summary = document.createElement("div");
+
+    summary.className = "result-section";
+
+    const title = document.createElement("h3");
+    title.textContent = t.summaryTitle;
+
+    const resolved =
+        verificationAnswer === "yes" ||
+        additionalAnswer === "yes";
+
+    const status = document.createElement("p");
+
+    status.textContent = resolved
+        ? t.statusResolved
+        : t.statusUnresolved;
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "summary-button";
+    button.textContent = t.saveRecord;
+
+    const message = document.createElement("p");
+
+    message.className = "saved-message";
+
+    if (recordSaved) {
+
+        button.disabled = true;
+
+        button.textContent =
+            language === "ar"
+                ? "تم الحفظ"
+                : "Saved";
+
+        message.textContent = t.saved;
+
+    }
+
+    button.addEventListener("click", function() {
+
+        if (!diagnosisCompleted) {
+
+            message.textContent = t.saveFirst;
+
+            return;
+
+        }
+
+        if (recordSaved) return;
+
+        const saved = saveDiagnosisRecord();
+
+        if (saved) {
+
+            button.disabled = true;
+
+            button.textContent =
+                language === "ar"
+                    ? "تم الحفظ"
+                    : "Saved";
+
+            message.textContent = t.saved;
+
+        }
+
+    });
+
+    summary.append(title, status, button, message);
+
+    container.appendChild(summary);
+
+}
+
+
+// =========================================
+// BACK NAVIGATION
+// =========================================
+
+document.getElementById("back-button")
+    .addEventListener("click", function() {
+
+        if (stage === "questions") {
+
+            if (history.length > 0) {
+
+                currentQuestion = history.pop();
+
+                selectedAnswer = answers[currentQuestion] || null;
+
+                renderQuestion();
+
+            }
+
+            return;
+
+        }
+
+        if (stage === "verification") {
+
+            currentQuestion = history.pop();
+
+            if (!currentQuestion) return;
+
+            renderQuestion();
+
+            return;
+
+        }
+
+        if (stage === "additional") {
+
+            renderVerification();
+
+            return;
+
+        }
+
+        if (stage === "complete") {
+
+            if (verificationAnswer === "no") {
+
+                renderAdditionalDiagnosis();
+
+            } else {
+
+                renderVerification();
+
+            }
+
+        }
+
+    });
 
 
 // =========================================
@@ -735,13 +1398,25 @@ function setLanguage(newLanguage) {
     document.getElementById("language-toggle").textContent =
         language === "ar" ? "English" : "عربي";
 
-    if (finished) {
+    if (stage === "questions") {
+
+        renderQuestion();
+
+    } else if (stage === "verification") {
 
         showResults();
 
-    } else {
+    } else if (stage === "additional") {
 
-        renderQuestion();
+        showResults();
+
+        renderAdditionalDiagnosis();
+
+    } else if (stage === "complete") {
+
+        showResults();
+
+        showCompletion();
 
     }
 
