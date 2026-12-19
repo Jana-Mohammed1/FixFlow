@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -5,9 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FixFlow | Technical Diagnosis Platform</title>
+    <title>FixFlow | From Problem to Solution</title>
 
-    <meta name="description" content="FixFlow helps individuals and organizations diagnose technical problems and discover practical solutions.">
+    <meta name="description" content="FixFlow helps individuals and organizations understand technical problems, identify possible causes, and find practical solutions.">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -24,10 +25,11 @@
 
         <button
             class="language"
+            id="language-toggle"
             type="button"
             onclick="toggleLanguage()"
             aria-label="Change language">
-‎            عربي
+            عربي
         </button>
     </nav>
 </header>
@@ -39,7 +41,7 @@
     <section class="hero" id="home">
 
         <div class="tag" id="tag">
-            SMART TECHNICAL DIAGNOSIS
+            FROM PROBLEM TO SOLUTION
         </div>
 
         <h1 id="headline">
@@ -65,16 +67,17 @@
 
     </section>
 
+
     <!-- SERVICES SECTION -->
 
     <section class="section" id="services">
 
         <h2 id="services-title">
-            Who is FixFlow for?
+            Who is FixFlow designed for?
         </h2>
 
         <p class="section-description" id="services-desc">
-            Technical diagnosis designed for everyone.
+            For anyone facing a problem and unsure where to begin.
         </p>
 
         <div class="cards">
@@ -99,6 +102,7 @@
 
             </div>
 
+
             <div class="card">
 
                 <div class="card-icon">🏢</div>
@@ -108,9 +112,9 @@
                 </h3>
 
                 <p id="business-desc">
-                    Diagnose organizational technical issues,
-                    identify their impact, and discover practical
-                    solutions for your operations.
+                    Understand organizational technical issues,
+                    identify their impact, and find practical
+                    solutions that support your operations.
                 </p>
 
                 <a href="#how" id="business-link">
@@ -122,6 +126,7 @@
         </div>
 
     </section>
+
 
     <!-- HOW IT WORKS SECTION -->
 
@@ -141,37 +146,45 @@
 
                 <div class="number">01</div>
 
-                <h3 id="step1-title">Report</h3>
+                <h3 id="step1-title">
+                    Report
+                </h3>
 
                 <p id="step1-desc">
-                    Describe your technical problem and provide
+                    Describe your problem and provide
                     the necessary details.
                 </p>
 
             </div>
 
+
             <div class="step">
 
                 <div class="number">02</div>
 
-                <h3 id="step2-title">Diagnose</h3>
+                <h3 id="step2-title">
+                    Diagnose
+                </h3>
 
                 <p id="step2-desc">
-                    Follow a structured diagnostic process
+                    Follow a structured process
                     to identify possible causes.
                 </p>
 
             </div>
 
+
             <div class="step">
 
                 <div class="number">03</div>
 
-                <h3 id="step3-title">Resolve</h3>
+                <h3 id="step3-title">
+                    Resolve
+                </h3>
 
                 <p id="step3-desc">
                     Apply practical solutions and verify
-                    whether the issue has been resolved.
+                    whether the problem has been resolved.
                 </p>
 
             </div>
@@ -182,13 +195,20 @@
 
 </main>
 
+
 <footer id="footer">
     © 2026 FixFlow. All rights reserved.
 </footer>
 
+
 <script>
 
+    // Current language
+
     let currentLanguage = "en";
+
+
+    // All website translations
 
     const translations = {
 
@@ -198,7 +218,7 @@
             "nav-services": "Services",
             "nav-how": "How it works",
 
-            "tag": "SMART TECHNICAL DIAGNOSIS",
+            "tag": "FROM PROBLEM TO SOLUTION",
 
             "headline":
                 'Nothing breaks<br><span>without a reason.</span>',
@@ -207,13 +227,17 @@
                 "Behind every issue, an answer is waiting to be discovered.",
 
             "start": "Get Started →",
+
             "learn": "Discover FixFlow",
 
-            "services-title": "Who is FixFlow for?",
-            "services-desc":
-                "Technical diagnosis designed for everyone.",
+            "services-title":
+                "Who is FixFlow designed for?",
 
-            "individual-title": "Individuals",
+            "services-desc":
+                "For anyone facing a problem and unsure where to begin.",
+
+            "individual-title":
+                "Individuals",
 
             "individual-desc":
                 "Having a technical problem with your device, internet connection, or digital services? Let FixFlow guide you step by step.",
@@ -225,100 +249,114 @@
                 "Businesses & Institutions",
 
             "business-desc":
-                "Diagnose organizational technical issues, identify their impact, and discover practical solutions for your operations.",
+                "Understand organizational technical issues, identify their impact, and find practical solutions that support your operations.",
 
             "business-link":
                 "Explore business services →",
 
-            "how-title": "How FixFlow works",
+            "how-title":
+                "How FixFlow works",
 
             "how-desc":
                 "A clear journey from problem to solution.",
 
-            "step1-title": "Report",
+            "step1-title":
+                "Report",
 
             "step1-desc":
-                "Describe your technical problem and provide the necessary details.",
+                "Describe your problem and provide the necessary details.",
 
-            "step2-title": "Diagnose",
+            "step2-title":
+                "Diagnose",
 
             "step2-desc":
-                "Follow a structured diagnostic process to identify possible causes.",
+                "Follow a structured process to identify possible causes.",
 
-            "step3-title": "Resolve",
+            "step3-title":
+                "Resolve",
 
             "step3-desc":
-                "Apply practical solutions and verify whether the issue has been resolved.",
+                "Apply practical solutions and verify whether the problem has been resolved.",
 
             "footer":
                 "© 2026 FixFlow. All rights reserved."
 
         },
 
+
         ar: {
 
-            "nav-home": "الرئيسية",
-            "nav-services": "الخدمات",
-            "nav-how": "كيف تعمل",
+            "nav-home":
+                "الرئيسية",
 
-            "tag": "تشخيص تقني ذكي",
+            "nav-services":
+                "الخدمات",
+
+            "nav-how":
+                "كيف تعمل",
+
+            "tag":
+                "من المشكلة إلى الحل",
 
             "headline":
-‎                'لا شيء يتعطل<br><span>بلا سبب.</span>',
+                'لا شيء يتعطل<br><span>بلا سبب.</span>',
 
             "intro":
-‎                "خلف كل خلل، إجابة تنتظر أن تُكتشف.",
+                "خلف كل مشكلة، إجابة تنتظر أن تُكتشف.",
 
-            "start": "ابدأ الآن ←",
-            "learn": "اكتشف FixFlow",
+            "start":
+                "ابدأ الآن ←",
+
+            "learn":
+                "تعرّف على FixFlow",
 
             "services-title":
-‎                "لمن صُممت FixFlow؟",
+                "لمن صُممت FixFlow؟",
 
             "services-desc":
-‎                "تشخيص تقني مصمم للجميع.",
+                "لكل من يواجه مشكلة، ولا يعرف من أين يبدأ.",
 
             "individual-title":
-‎                "الأفراد",
+                "الأفراد",
 
             "individual-desc":
-‎                "هل تواجه مشكلة تقنية في جهازك أو اتصال الإنترنت أو إحدى خدماتك الرقمية؟ ستساعدك FixFlow خطوة بخطوة.",
+                "هل تواجه مشكلة تقنية في جهازك أو اتصال الإنترنت أو إحدى خدماتك الرقمية؟ ستساعدك FixFlow خطوة بخطوة.",
 
             "individual-link":
-‎                "استكشف خدمات الأفراد ←",
+                "استكشف خدمات الأفراد ←",
 
             "business-title":
-‎                "الشركات والمؤسسات",
+                "الشركات والمؤسسات",
 
             "business-desc":
-‎                "شخّص المشكلات التقنية في مؤسستك، وحدد نطاق تأثيرها، واكتشف حلولًا عملية تدعم أعمالك.",
+                "افهم المشكلات التقنية في مؤسستك، وحدد نطاق تأثيرها، واكتشف حلولًا عملية تدعم سير أعمالك.",
 
             "business-link":
-‎                "استكشف خدمات الشركات ←",
+                "استكشف خدمات الشركات ←",
 
             "how-title":
-‎                "كيف تعمل FixFlow؟",
+                "كيف تعمل FixFlow؟",
 
             "how-desc":
-‎                "رحلة واضحة من المشكلة إلى الحل.",
+                "رحلة واضحة من المشكلة إلى الحل.",
 
             "step1-title":
-‎                "الإبلاغ",
+                "الإبلاغ",
 
             "step1-desc":
-‎                "صف مشكلتك التقنية وأضف التفاصيل اللازمة.",
+                "صف مشكلتك وأضف التفاصيل اللازمة لفهمها.",
 
             "step2-title":
-‎                "التشخيص",
+                "التشخيص",
 
             "step2-desc":
-‎                "اتبع خطوات تشخيص منظمة لتحديد الأسباب المحتملة.",
+                "اتبع خطوات منظمة لتحديد الأسباب المحتملة للمشكلة.",
 
             "step3-title":
-‎                "الحل",
+                "الحل",
 
             "step3-desc":
-‎                "طبّق الحلول العملية وتحقق من معالجة المشكلة.",
+                "طبّق الحلول العملية وتحقق من معالجة المشكلة.",
 
             "footer":
                 "© 2026 FixFlow. جميع الحقوق محفوظة."
@@ -328,16 +366,27 @@
     };
 
 
+    // Apply selected language to the whole page
+
     function setLanguage(language) {
+
+        if (!translations[language]) {
+            return;
+        }
 
         currentLanguage = language;
 
         const languageContent = translations[language];
 
+        // Change page language and direction
+
         document.documentElement.lang = language;
 
         document.documentElement.dir =
             language === "ar" ? "rtl" : "ltr";
+
+
+        // Translate all elements
 
         Object.entries(languageContent).forEach(
             ([id, text]) => {
@@ -351,29 +400,24 @@
             }
         );
 
-        // Update navigation explicitly
 
-        document.querySelectorAll("nav a").forEach(link => {
-
-            const translatedText =
-                languageContent[link.id];
-
-            if (translatedText) {
-                link.textContent = translatedText;
-            }
-
-        });
-
-        // Update language button
+        // Change language button text
 
         const languageButton =
-            document.querySelector(".language");
+            document.getElementById("language-toggle");
 
         languageButton.textContent =
             language === "ar" ? "English" : "عربي";
 
+        languageButton.setAttribute(
+            "aria-label",
+            language === "ar" ? "Change language to English" : "Change language to Arabic"
+        );
+
     }
 
+
+    // Toggle between Arabic and English
 
     function toggleLanguage() {
 
@@ -383,6 +427,15 @@
         setLanguage(newLanguage);
 
     }
+
+
+    // Set default language when the page opens
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        setLanguage("en");
+
+    });
 
 </script>
 
