@@ -1,1 +1,525 @@
 
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnosis | FixFlow</title>
+
+    <!-- IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .diagnosis-section {
+            padding: 80px 20px;
+            min-height: 75vh;
+        }
+
+        .diagnosis-container {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        .diagnosis-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 35px 0;
+        }
+
+        .level-card {
+            padding: 24px 18px;
+            border: 2px solid #DCD6E9;
+            border-radius: 16px;
+            background: #F8F6FC;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            font-family: inherit;
+            color: #302F3B;
+        }
+
+        .level-card:hover {
+            border-color: #9485BC;
+            transform: translateY(-3px);
+        }
+
+        .level-card.selected {
+            border-color: #78699F;
+            background: #E8E4F1;
+        }
+
+        .level-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .level-card p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .level-card input {
+            margin-bottom: 14px;
+            accent-color: #78699F;
+        }
+
+        .problem-summary {
+            background: #E8E4F1;
+            padding: 24px;
+            border-radius: 16px;
+            margin: 30px 0;
+            line-height: 1.9;
+        }
+
+        .problem-summary p {
+            margin: 8px 0;
+        }
+
+        .start-diagnosis {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        @media (max-width: 650px) {
+            .diagnosis-levels {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo" style="text-decoration:none;">
+        Fix<span>Flow.</span>
+    </a>
+
+    <nav>
+
+        <a href="index.html" id="nav-home">
+            Home
+        </a>
+
+        <button
+            class="language"
+            id="language-toggle"
+            type="button">
+            عربي
+        </button>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+    <section class="diagnosis-section">
+
+        <div class="diagnosis-container">
+
+            <div class="tag" id="diagnosis-tag">
+                DIAGNOSIS PROCESS
+            </div>
+
+            <h1 id="diagnosis-title">
+                Let's find the cause.
+            </h1>
+
+            <p id="diagnosis-intro">
+                Review your problem and choose your preferred diagnosis level.
+            </p>
+
+
+            <!-- Problem Summary -->
+
+            <div class="problem-summary">
+
+                <h3 id="summary-title">
+                    Your Problem Summary
+                </h3>
+
+                <p>
+                    <strong id="summary-category-label">Category:</strong>
+                    <span id="summary-category">-</span>
+                </p>
+
+                <p>
+                    <strong id="summary-device-label">Device:</strong>
+                    <span id="summary-device">-</span>
+                </p>
+
+                <p>
+                    <strong id="summary-duration-label">Started:</strong>
+                    <span id="summary-duration">-</span>
+                </p>
+
+                <p>
+                    <strong id="summary-description-label">Description:</strong>
+                    <span id="summary-description">-</span>
+                </p>
+
+            </div>
+
+
+            <!-- Diagnosis Levels -->
+
+            <h2 id="level-title">
+                Choose Diagnosis Level
+            </h2>
+
+            <div class="diagnosis-levels">
+
+                <label class="level-card">
+
+                    <input
+                        type="radio"
+                        name="level"
+                        value="basic">
+
+                    <h3>Basic</h3>
+
+                    <p id="basic-description">
+                        Simple checks and guided questions.
+                    </p>
+
+                </label>
+
+
+                <label class="level-card">
+
+                    <input
+                        type="radio"
+                        name="level"
+                        value="intermediate">
+
+                    <h3>Intermediate</h3>
+
+                    <p id="intermediate-description">
+                        More detailed troubleshooting.
+                    </p>
+
+                </label>
+
+
+                <label class="level-card">
+
+                    <input
+                        type="radio"
+                        name="level"
+                        value="advanced">
+
+                    <h3>Advanced</h3>
+
+                    <p id="advanced-description">
+                        Deeper technical investigation.
+                    </p>
+
+                </label>
+
+            </div>
+
+
+            <button
+                class="btn primary start-diagnosis"
+                id="start-button"
+                type="button">
+
+                Start Diagnosis →
+
+            </button>
+
+            <p
+                id="diagnosis-message"
+                style="display:none; margin-top:20px;">
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer id="footer">
+    © 2026 FixFlow. All rights reserved.
+</footer>
+
+
+<script>
+
+// =========================================
+// FIXFLOW DIAGNOSIS SYSTEM
+// =========================================
+
+const LANGUAGE_KEY = "fixflow-language";
+
+const PROBLEM_KEY = "fixflow-problem";
+
+const LEVEL_KEY = "fixflow-diagnosis-level";
+
+const problem = JSON.parse(
+    localStorage.getItem(PROBLEM_KEY) || "null"
+);
+
+let currentLanguage =
+    localStorage.getItem(LANGUAGE_KEY) || "en";
+
+
+// =========================================
+// CHECK PROBLEM DATA
+// =========================================
+
+if (!problem) {
+
+    document.getElementById("diagnosis-message").textContent =
+        currentLanguage === "ar"
+            ? "لم نعثر على بيانات البلاغ. يرجى تقديم المشكلة أولًا."
+            : "No problem information found. Please submit a report first.";
+
+    document.getElementById("diagnosis-message").style.display = "block";
+
+    document.getElementById("start-button").disabled = true;
+
+}
+
+
+// =========================================
+// TRANSLATIONS
+// =========================================
+
+const translations = {
+
+    en: {
+
+        "nav-home": "Home",
+        "diagnosis-tag": "DIAGNOSIS PROCESS",
+        "diagnosis-title": "Let's find the cause.",
+        "diagnosis-intro": "Review your problem and choose your preferred diagnosis level.",
+        "summary-title": "Your Problem Summary",
+        "summary-category-label": "Category:",
+        "summary-device-label": "Device:",
+        "summary-duration-label": "Started:",
+        "summary-description-label": "Description:",
+        "level-title": "Choose Diagnosis Level",
+        "basic-description": "Simple checks and guided questions.",
+        "intermediate-description": "More detailed troubleshooting.",
+        "advanced-description": "Deeper technical investigation.",
+        "start-button": "Start Diagnosis →",
+        "footer": "© 2026 FixFlow. All rights reserved.",
+        "category-network": "Internet & Network",
+        "category-hardware": "Devices & Hardware",
+        "category-software": "Software & Applications",
+        "category-other": "Other Technical Issues",
+        "device-computer": "Computer / Laptop",
+        "device-phone": "Smartphone / Tablet",
+        "device-router": "Router / Network Device",
+        "device-other": "Other",
+        "duration-now": "Just now",
+        "duration-today": "Earlier today",
+        "duration-days": "A few days ago",
+        "duration-week": "More than a week ago",
+        "missing-level": "Please choose a diagnosis level."
+
+    },
+
+    ar: {
+
+        "nav-home": "الرئيسية",
+        "diagnosis-tag": "عملية التشخيص",
+        "diagnosis-title": "لنكتشف سبب المشكلة.",
+        "diagnosis-intro": "راجع تفاصيل مشكلتك واختر مستوى التشخيص المناسب لك.",
+        "summary-title": "ملخص المشكلة",
+        "summary-category-label": "نوع المشكلة:",
+        "summary-device-label": "الجهاز:",
+        "summary-duration-label": "بداية المشكلة:",
+        "summary-description-label": "وصف المشكلة:",
+        "level-title": "اختر مستوى التشخيص",
+        "basic-description": "فحوصات بسيطة وأسئلة إرشادية.",
+        "intermediate-description": "خطوات فحص أكثر تفصيلًا.",
+        "advanced-description": "تحليل تقني أكثر تعمقًا.",
+        "start-button": "ابدأ التشخيص ←",
+        "footer": "© 2026 FixFlow. جميع الحقوق محفوظة.",
+        "category-network": "الإنترنت والشبكات",
+        "category-hardware": "الأجهزة والمكونات المادية",
+        "category-software": "البرامج والتطبيقات",
+        "category-other": "مشكلات تقنية أخرى",
+        "device-computer": "كمبيوتر / لابتوب",
+        "device-phone": "هاتف ذكي / جهاز لوحي",
+        "device-router": "جهاز التوجيه / جهاز شبكي",
+        "device-other": "جهاز آخر",
+        "duration-now": "منذ قليل",
+        "duration-today": "في وقت سابق اليوم",
+        "duration-days": "منذ عدة أيام",
+        "duration-week": "منذ أكثر من أسبوع",
+        "missing-level": "يرجى اختيار مستوى التشخيص."
+
+    }
+
+};
+
+
+// =========================================
+// DISPLAY PROBLEM SUMMARY
+// =========================================
+
+function displayProblem() {
+
+    if (!problem) return;
+
+    document.getElementById("summary-category").textContent =
+        translations[currentLanguage]["category-" + problem.category] || problem.category;
+
+    document.getElementById("summary-device").textContent =
+        translations[currentLanguage]["device-" + problem.device] || problem.device;
+
+    document.getElementById("summary-duration").textContent =
+        translations[currentLanguage]["duration-" + problem.duration] || problem.duration;
+
+    document.getElementById("summary-description").textContent =
+        problem.description;
+
+}
+
+
+// =========================================
+// CHANGE LANGUAGE
+// =========================================
+
+function setLanguage(language) {
+
+    if (!translations[language]) return;
+
+    currentLanguage = language;
+
+    localStorage.setItem(LANGUAGE_KEY, language);
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.title = language === "ar"
+        ? "التشخيص | FixFlow"
+        : "Diagnosis | FixFlow";
+
+    Object.entries(translations[language]).forEach(
+        ([id, value]) => {
+
+            const element = document.getElementById(id);
+
+            if (element) {
+                element.textContent = value;
+            }
+
+        }
+    );
+
+    document.getElementById("language-toggle").textContent =
+        language === "ar" ? "English" : "عربي";
+
+    displayProblem();
+
+}
+
+
+// =========================================
+// TOGGLE LANGUAGE
+// =========================================
+
+document.getElementById("language-toggle")
+    .addEventListener("click", function() {
+
+        setLanguage(
+            currentLanguage === "en" ? "ar" : "en"
+        );
+
+    });
+
+
+// =========================================
+// SELECT DIAGNOSIS LEVEL
+// =========================================
+
+document.querySelectorAll('input[name="level"]')
+    .forEach(function(input) {
+
+        input.addEventListener("change", function() {
+
+            document.querySelectorAll(".level-card")
+                .forEach(card => card.classList.remove("selected"));
+
+            input.closest(".level-card")
+                .classList.add("selected");
+
+        });
+
+    });
+
+
+// =========================================
+// START DIAGNOSIS
+// =========================================
+
+document.getElementById("start-button")
+    .addEventListener("click", function() {
+
+        const selectedLevel =
+            document.querySelector('input[name="level"]:checked');
+
+        const message =
+            document.getElementById("diagnosis-message");
+
+        if (!selectedLevel) {
+
+            message.textContent =
+                translations[currentLanguage]["missing-level"];
+
+            message.style.display = "block";
+
+            return;
+
+        }
+
+        localStorage.setItem(
+            LEVEL_KEY,
+            selectedLevel.value
+        );
+
+        message.textContent =
+            currentLanguage === "ar"
+                ? "تم حفظ مستوى التشخيص بنجاح."
+                : "Diagnosis level saved successfully.";
+
+        message.style.display = "block";
+
+    });
+
+
+// =========================================
+// INITIALIZE
+// =========================================
+
+document.getElementById("language-toggle")
+    .addEventListener("click", function() {});
+
+setLanguage(currentLanguage);
+
+displayProblem();
+
+</script>
+
+</body>
+</html>
