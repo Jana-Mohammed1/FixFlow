@@ -27,7 +27,6 @@
             class="language"
             id="language-toggle"
             type="button"
-            onclick="toggleLanguage()"
             aria-label="Change language">
             عربي
         </button>
@@ -146,9 +145,7 @@
 
                 <div class="number">01</div>
 
-                <h3 id="step1-title">
-                    Report
-                </h3>
+                <h3 id="step1-title">Report</h3>
 
                 <p id="step1-desc">
                     Describe your problem and provide
@@ -162,9 +159,7 @@
 
                 <div class="number">02</div>
 
-                <h3 id="step2-title">
-                    Diagnose
-                </h3>
+                <h3 id="step2-title">Diagnose</h3>
 
                 <p id="step2-desc">
                     Follow a structured process
@@ -178,9 +173,7 @@
 
                 <div class="number">03</div>
 
-                <h3 id="step3-title">
-                    Resolve
-                </h3>
+                <h3 id="step3-title">Resolve</h3>
 
                 <p id="step3-desc">
                     Apply practical solutions and verify
@@ -203,239 +196,252 @@
 
 <script>
 
-    // Current language
+// =========================================
+// FIXFLOW LANGUAGE SYSTEM
+// =========================================
 
-    let currentLanguage = "en";
+let currentLanguage = "en";
 
+const translations = {
 
-    // All website translations
+    en: {
 
-    const translations = {
+        "nav-home": "Home",
+        "nav-services": "Services",
+        "nav-how": "How it works",
 
-        en: {
+        "tag": "FROM PROBLEM TO SOLUTION",
 
-            "nav-home": "Home",
-            "nav-services": "Services",
-            "nav-how": "How it works",
+        "headline":
+            'Nothing breaks<br><span>without a reason.</span>',
 
-            "tag": "FROM PROBLEM TO SOLUTION",
+        "intro":
+            "Behind every issue, an answer is waiting to be discovered.",
 
-            "headline":
-                'Nothing breaks<br><span>without a reason.</span>',
+        "start": "Get Started →",
 
-            "intro":
-                "Behind every issue, an answer is waiting to be discovered.",
+        "learn": "Discover FixFlow",
 
-            "start": "Get Started →",
+        "services-title":
+            "Who is FixFlow designed for?",
 
-            "learn": "Discover FixFlow",
+        "services-desc":
+            "For anyone facing a problem and unsure where to begin.",
 
-            "services-title":
-                "Who is FixFlow designed for?",
+        "individual-title":
+            "Individuals",
 
-            "services-desc":
-                "For anyone facing a problem and unsure where to begin.",
+        "individual-desc":
+            "Having a technical problem with your device, internet connection, or digital services? Let FixFlow guide you step by step.",
 
-            "individual-title":
-                "Individuals",
+        "individual-link":
+            "Explore individual services →",
 
-            "individual-desc":
-                "Having a technical problem with your device, internet connection, or digital services? Let FixFlow guide you step by step.",
+        "business-title":
+            "Businesses & Institutions",
 
-            "individual-link":
-                "Explore individual services →",
+        "business-desc":
+            "Understand organizational technical issues, identify their impact, and find practical solutions that support your operations.",
 
-            "business-title":
-                "Businesses & Institutions",
+        "business-link":
+            "Explore business services →",
 
-            "business-desc":
-                "Understand organizational technical issues, identify their impact, and find practical solutions that support your operations.",
+        "how-title":
+            "How FixFlow works",
 
-            "business-link":
-                "Explore business services →",
+        "how-desc":
+            "A clear journey from problem to solution.",
 
-            "how-title":
-                "How FixFlow works",
+        "step1-title":
+            "Report",
 
-            "how-desc":
-                "A clear journey from problem to solution.",
+        "step1-desc":
+            "Describe your problem and provide the necessary details.",
 
-            "step1-title":
-                "Report",
+        "step2-title":
+            "Diagnose",
 
-            "step1-desc":
-                "Describe your problem and provide the necessary details.",
+        "step2-desc":
+            "Follow a structured process to identify possible causes.",
 
-            "step2-title":
-                "Diagnose",
+        "step3-title":
+            "Resolve",
 
-            "step2-desc":
-                "Follow a structured process to identify possible causes.",
+        "step3-desc":
+            "Apply practical solutions and verify whether the problem has been resolved.",
 
-            "step3-title":
-                "Resolve",
+        "footer":
+            "© 2026 FixFlow. All rights reserved."
 
-            "step3-desc":
-                "Apply practical solutions and verify whether the problem has been resolved.",
+    },
 
-            "footer":
-                "© 2026 FixFlow. All rights reserved."
 
-        },
+    ar: {
 
+        "nav-home":
+            "الرئيسية",
 
-        ar: {
+        "nav-services":
+            "الخدمات",
 
-            "nav-home":
-                "الرئيسية",
+        "nav-how":
+            "كيف تعمل",
 
-            "nav-services":
-                "الخدمات",
+        "tag":
+            "من المشكلة إلى الحل",
 
-            "nav-how":
-                "كيف تعمل",
+        "headline":
+            'لا شيء يتعطل<br><span>بلا سبب.</span>',
 
-            "tag":
-                "من المشكلة إلى الحل",
+        "intro":
+            "خلف كل خلل، إجابة تنتظر أن تُكتشف.",
 
-            "headline":
-                'لا شيء يتعطل<br><span>بلا سبب.</span>',
+        "start":
+            "ابدأ الآن ←",
 
-            "intro":
-                "خلف كل مشكلة، إجابة تنتظر أن تُكتشف.",
+        "learn":
+            "تعرّف على FixFlow",
 
-            "start":
-                "ابدأ الآن ←",
+        "services-title":
+            "لمن صُممت FixFlow؟",
 
-            "learn":
-                "تعرّف على FixFlow",
+        "services-desc":
+            "لكل من يواجه مشكلة، ولا يعرف من أين يبدأ.",
 
-            "services-title":
-                "لمن صُممت FixFlow؟",
+        "individual-title":
+            "الأفراد",
 
-            "services-desc":
-                "لكل من يواجه مشكلة، ولا يعرف من أين يبدأ.",
+        "individual-desc":
+            "هل تواجه مشكلة تقنية في جهازك أو اتصال الإنترنت أو إحدى خدماتك الرقمية؟ ستساعدك FixFlow خطوة بخطوة.",
 
-            "individual-title":
-                "الأفراد",
+        "individual-link":
+            "استكشف خدمات الأفراد ←",
 
-            "individual-desc":
-                "هل تواجه مشكلة تقنية في جهازك أو اتصال الإنترنت أو إحدى خدماتك الرقمية؟ ستساعدك FixFlow خطوة بخطوة.",
+        "business-title":
+            "الشركات والمؤسسات",
 
-            "individual-link":
-                "استكشف خدمات الأفراد ←",
+        "business-desc":
+            "افهم المشكلات التقنية في مؤسستك، وحدد نطاق تأثيرها، واكتشف حلولًا عملية تدعم سير أعمالك.",
 
-            "business-title":
-                "الشركات والمؤسسات",
+        "business-link":
+            "استكشف خدمات الشركات ←",
 
-            "business-desc":
-                "افهم المشكلات التقنية في مؤسستك، وحدد نطاق تأثيرها، واكتشف حلولًا عملية تدعم سير أعمالك.",
+        "how-title":
+            "كيف تعمل FixFlow؟",
 
-            "business-link":
-                "استكشف خدمات الشركات ←",
+        "how-desc":
+            "رحلة واضحة من المشكلة إلى الحل.",
 
-            "how-title":
-                "كيف تعمل FixFlow؟",
+        "step1-title":
+            "الإبلاغ",
 
-            "how-desc":
-                "رحلة واضحة من المشكلة إلى الحل.",
+        "step1-desc":
+            "صف مشكلتك وأضف التفاصيل اللازمة لفهمها.",
 
-            "step1-title":
-                "الإبلاغ",
+        "step2-title":
+            "التشخيص",
 
-            "step1-desc":
-                "صف مشكلتك وأضف التفاصيل اللازمة لفهمها.",
+        "step2-desc":
+            "اتبع خطوات منظمة لتحديد الأسباب المحتملة للمشكلة.",
 
-            "step2-title":
-                "التشخيص",
+        "step3-title":
+            "الحل",
 
-            "step2-desc":
-                "اتبع خطوات منظمة لتحديد الأسباب المحتملة للمشكلة.",
+        "step3-desc":
+            "طبّق الحلول العملية وتحقق من معالجة المشكلة.",
 
-            "step3-title":
-                "الحل",
+        "footer":
+            "© 2026 FixFlow. جميع الحقوق محفوظة."
 
-            "step3-desc":
-                "طبّق الحلول العملية وتحقق من معالجة المشكلة.",
+    }
 
-            "footer":
-                "© 2026 FixFlow. جميع الحقوق محفوظة."
+};
 
-        }
 
-    };
+// =========================================
+// CHANGE WEBSITE LANGUAGE
+// =========================================
 
+function setLanguage(language) {
 
-    // Apply selected language to the whole page
+    if (!translations[language]) {
+        return;
+    }
 
-    function setLanguage(language) {
+    currentLanguage = language;
 
-        if (!translations[language]) {
-            return;
-        }
+    const languageContent = translations[language];
 
-        currentLanguage = language;
+    // Change language and direction
 
-        const languageContent = translations[language];
+    document.documentElement.lang = language;
 
-        // Change page language and direction
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
 
-        document.documentElement.lang = language;
 
-        document.documentElement.dir =
-            language === "ar" ? "rtl" : "ltr";
+    // Translate all page elements
 
+    Object.entries(languageContent).forEach(
+        ([id, text]) => {
 
-        // Translate all elements
+            const element = document.getElementById(id);
 
-        Object.entries(languageContent).forEach(
-            ([id, text]) => {
-
-                const element = document.getElementById(id);
-
-                if (element) {
-                    element.innerHTML = text;
-                }
-
+            if (element) {
+                element.innerHTML = text;
             }
-        );
+
+        }
+    );
 
 
-        // Change language button text
+    // Update language button
 
-        const languageButton =
-            document.getElementById("language-toggle");
+    const languageButton =
+        document.getElementById("language-toggle");
 
-        languageButton.textContent =
-            language === "ar" ? "English" : "عربي";
+    languageButton.textContent =
+        language === "ar" ? "English" : "عربي";
 
-        languageButton.setAttribute(
-            "aria-label",
-            language === "ar" ? "Change language to English" : "Change language to Arabic"
-        );
+    languageButton.setAttribute(
+        "aria-label",
+        language === "ar"
+            ? "Change language to English"
+            : "Change language to Arabic"
+    );
 
-    }
-
-
-    // Toggle between Arabic and English
-
-    function toggleLanguage() {
-
-        const newLanguage =
-            currentLanguage === "en" ? "ar" : "en";
-
-        setLanguage(newLanguage);
-
-    }
+}
 
 
-    // Set default language when the page opens
+// =========================================
+// TOGGLE LANGUAGE
+// =========================================
 
-    document.addEventListener("DOMContentLoaded", function () {
+function toggleLanguage() {
 
-        setLanguage("en");
+    const newLanguage =
+        currentLanguage === "en" ? "ar" : "en";
 
-    });
+    setLanguage(newLanguage);
+
+}
+
+
+// =========================================
+// INITIALIZE WEBSITE
+// =========================================
+
+const languageButton =
+    document.getElementById("language-toggle");
+
+languageButton.addEventListener(
+    "click",
+    toggleLanguage
+);
+
+// Default language
+
+setLanguage("en");
 
 </script>
 
