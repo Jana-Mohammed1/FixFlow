@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -10,6 +9,12 @@
 
     <meta name="description" content="FixFlow helps individuals and organizations understand technical problems, identify possible causes, and find practical solutions.">
 
+    <!-- IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -378,6 +383,12 @@ function setLanguage(language) {
 
     document.documentElement.dir =
         language === "ar" ? "rtl" : "ltr";
+
+    // Update browser tab title
+
+    document.title = language === "ar"
+        ? "FixFlow | من المشكلة إلى الحل"
+        : "FixFlow | From Problem to Solution";
 
 
     // Translate all page elements
