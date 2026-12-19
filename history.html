@@ -276,13 +276,17 @@
 <script>
 
 // =========================================
-// STORAGE
+// 1. STORAGE
 // =========================================
 
 const HISTORY_KEY = "fixflow-diagnosis-history";
 const LANGUAGE_KEY = "fixflow-language";
 
 let language = localStorage.getItem(LANGUAGE_KEY) || "en";
+
+if (!["en", "ar"].includes(language)) {
+    language = "en";
+}
 
 let records = [];
 
@@ -306,7 +310,7 @@ function loadRecords() {
 
 
 // =========================================
-// TRANSLATIONS
+// 2. TRANSLATIONS
 // =========================================
 
 const translations = {
@@ -339,9 +343,38 @@ const translations = {
         yes: "Yes",
         no: "No",
         sometimes: "Sometimes",
+        unsure: "I'm not sure",
         notAvailable: "Not available",
+        basic: "Basic",
+        intermediate: "Intermediate",
+        advanced: "Advanced",
         footer: "© 2026 FixFlow. All rights reserved.",
-        invalid: "Saved record"
+        invalid: "Saved record",
+
+        cause_router: "The problem may be related to the router or internet service.",
+        cause_device: "The issue may be limited to the affected device.",
+        cause_wifi: "The Wi-Fi connection or router wireless signal may be unavailable.",
+        cause_connection: "The device may not be properly connected to the network.",
+        cause_unknown: "More information is needed to identify the possible cause.",
+        cause_settings: "The device's network configuration may be contributing to the issue.",
+
+        solution_router: "Restart the router safely. Wait for it to reconnect, then test the internet on more than one device. If the issue continues, contact your internet service provider.",
+        solution_device: "Restart the affected device. Check its Wi-Fi settings and reconnect to the network. If other devices work normally but this one does not, the issue may be device-specific.",
+        solution_wifi: "Check whether the router is powered on and its Wi-Fi indicator is active. If the network name remains unavailable, contact your internet service provider.",
+        solution_connect: "Open your device's Wi-Fi settings, select the correct network, and reconnect using the correct password. If it still fails, restart the device.",
+        solution_unknown: "Check the router status, confirm the network connection, and gather more details before making a technical conclusion.",
+        solution_settings: "Check your device's network configuration. If you are unsure about changing IP settings, avoid changing them manually and contact technical support.",
+
+        q_other_devices: "Are other devices connected to the same network?",
+        q_other_internet: "Does the internet work on those devices?",
+        q_device_connected: "Is your device connected to Wi-Fi?",
+        q_network_visible: "Can you see your Wi-Fi network name?",
+        q_restart_router: "Have you restarted your router?",
+        q_restart_device: "Have you restarted your device?",
+        q_reconnect_wifi: "Can you reconnect to the Wi-Fi network?",
+        q_router_power: "Are the router power and Wi-Fi indicators on?",
+        q_router_internet: "Are the router internet indicators showing a normal connection?",
+        q_ip_settings: "Is your device set to obtain an IP address automatically?"
     },
 
     ar: {
@@ -372,16 +405,45 @@ const translations = {
         yes: "نعم",
         no: "لا",
         sometimes: "أحيانًا",
+        unsure: "لست متأكدًا",
         notAvailable: "غير متوفر",
+        basic: "أساسي",
+        intermediate: "متوسط",
+        advanced: "متقدم",
         footer: "© 2026 FixFlow. جميع الحقوق محفوظة.",
-        invalid: "سجل محفوظ"
+        invalid: "سجل محفوظ",
+
+        cause_router: "قد تكون المشكلة مرتبطة بالراوتر أو بخدمة الإنترنت.",
+        cause_device: "قد تكون المشكلة محصورة في الجهاز المتأثر.",
+        cause_wifi: "قد تكون المشكلة في اتصال Wi-Fi أو في بث الشبكة اللاسلكية من الراوتر.",
+        cause_connection: "قد لا يكون الجهاز متصلًا بالشبكة بالشكل الصحيح.",
+        cause_unknown: "نحتاج إلى معلومات إضافية لتحديد السبب المحتمل.",
+        cause_settings: "قد تكون إعدادات الشبكة في الجهاز أحد العوامل المسببة للمشكلة.",
+
+        solution_router: "أعد تشغيل الراوتر بطريقة آمنة، وانتظر حتى يستعيد اتصاله، ثم اختبر الإنترنت على أكثر من جهاز. إذا استمرت المشكلة، تواصل مع مزود خدمة الإنترنت.",
+        solution_device: "أعد تشغيل الجهاز المتأثر، وافحص إعدادات Wi-Fi ثم أعد الاتصال بالشبكة. إذا كانت بقية الأجهزة تعمل بشكل طبيعي، فقد تكون المشكلة خاصة بهذا الجهاز.",
+        solution_wifi: "تأكد من تشغيل الراوتر وظهور مؤشر Wi-Fi. إذا استمر اختفاء اسم الشبكة، تواصل مع مزود خدمة الإنترنت.",
+        solution_connect: "افتح إعدادات Wi-Fi في جهازك، واختر الشبكة الصحيحة، ثم أعد الاتصال باستخدام كلمة المرور الصحيحة. إذا لم ينجح ذلك، أعد تشغيل الجهاز.",
+        solution_unknown: "افحص حالة الراوتر وتأكد من الاتصال بالشبكة، واجمع معلومات إضافية قبل تحديد السبب.",
+        solution_settings: "افحص إعدادات الشبكة في جهازك. إذا لم تكن متأكدًا من كيفية تعديل إعدادات IP، لا تغيّرها يدويًا وتواصل مع الدعم الفني.",
+
+        q_other_devices: "هل توجد أجهزة أخرى متصلة بالشبكة نفسها؟",
+        q_other_internet: "هل يعمل الإنترنت على تلك الأجهزة؟",
+        q_device_connected: "هل جهازك متصل بشبكة Wi-Fi؟",
+        q_network_visible: "هل يظهر اسم شبكة Wi-Fi في جهازك؟",
+        q_restart_router: "هل سبق أن أعدت تشغيل الراوتر؟",
+        q_restart_device: "هل سبق أن أعدت تشغيل جهازك؟",
+        q_reconnect_wifi: "هل تستطيع إعادة الاتصال بشبكة Wi-Fi؟",
+        q_router_power: "هل مؤشرا الطاقة وWi-Fi في الراوتر يعملان؟",
+        q_router_internet: "هل مؤشر الإنترنت في الراوتر يدل على اتصال طبيعي؟",
+        q_ip_settings: "هل إعدادات جهازك مضبوطة للحصول على عنوان IP تلقائيًا؟"
     }
 
 };
 
 
 // =========================================
-// HELPER FUNCTIONS
+// 3. HELPER FUNCTIONS
 // =========================================
 
 function getText(value, fallback) {
@@ -424,36 +486,43 @@ function getText(value, fallback) {
 
 function getProblem(record) {
 
+    const value = record.problem;
+
+    if (value && typeof value === "object") {
+
+        return getText(
+            value.description,
+            translations[language].notAvailable
+        );
+
+    }
+
     return getText(
-        record.problem,
+        value,
         translations[language].notAvailable
     );
 
 }
 
 
-function getCause(record) {
+function getDiagnosisText(key) {
 
     const t = translations[language];
 
-    if (!record.diagnosis || !record.diagnosis.cause) {
-        return t.notAvailable;
-    }
+    if (!key) return t.notAvailable;
 
-    return t[record.diagnosis.cause] || record.diagnosis.cause;
+    return t[key] || key;
 
 }
 
 
-function getSolution(record) {
+function getLevel(level) {
 
     const t = translations[language];
 
-    if (!record.diagnosis || !record.diagnosis.solution) {
-        return t.notAvailable;
-    }
+    if (!level) return t.notAvailable;
 
-    return t[record.diagnosis.solution] || record.diagnosis.solution;
+    return t[level] || level;
 
 }
 
@@ -491,6 +560,7 @@ function answerLabel(value) {
     if (value === "yes") return t.yes;
     if (value === "no") return t.no;
     if (value === "sometimes") return t.sometimes;
+    if (value === "unsure") return t.unsure;
 
     return getText(value, t.notAvailable);
 
@@ -498,7 +568,7 @@ function answerLabel(value) {
 
 
 // =========================================
-// CREATE ELEMENT
+// 4. CREATE ELEMENT
 // =========================================
 
 function createTextElement(tag, className, text) {
@@ -517,7 +587,7 @@ function createTextElement(tag, className, text) {
 
 
 // =========================================
-// RENDER ANSWERS
+// 5. RENDER ANSWERS
 // =========================================
 
 function renderAnswers(record, container) {
@@ -545,38 +615,23 @@ function renderAnswers(record, container) {
     const list = document.createElement("ul");
 
     const questionNames = {
-        other_devices: language === "ar"
-            ? "هل توجد أجهزة أخرى متصلة بالشبكة؟"
-            : "Are other devices connected to the network?",
-
-        other_internet: language === "ar"
-            ? "هل يعمل الإنترنت على الأجهزة الأخرى؟"
-            : "Does the internet work on other devices?",
-
-        device_connected: language === "ar"
-            ? "هل جهازك متصل بشبكة Wi-Fi؟"
-            : "Is your device connected to Wi-Fi?",
-
-        network_visible: language === "ar"
-            ? "هل تظهر شبكة Wi-Fi؟"
-            : "Can you see your Wi-Fi network?",
-
-        restart_router: language === "ar"
-            ? "هل أعدت تشغيل الراوتر؟"
-            : "Have you restarted the router?",
-
-        restart_device: language === "ar"
-            ? "هل أعدت تشغيل جهازك؟"
-            : "Have you restarted your device?",
-
-        reconnect_wifi: language === "ar"
-            ? "هل استطعت إعادة الاتصال بالشبكة؟"
-            : "Can you reconnect to Wi-Fi?"
+        other_devices: "q_other_devices",
+        other_internet: "q_other_internet",
+        device_connected: "q_device_connected",
+        network_visible: "q_network_visible",
+        restart_router: "q_restart_router",
+        restart_device: "q_restart_device",
+        reconnect_wifi: "q_reconnect_wifi",
+        router_power: "q_router_power",
+        router_internet: "q_router_internet",
+        ip_settings: "q_ip_settings"
     };
 
     Object.entries(record.answers).forEach(([key, value]) => {
 
-        const question = questionNames[key] || key;
+        const question = questionNames[key]
+            ? t[questionNames[key]]
+            : key;
 
         const item = document.createElement("li");
 
@@ -587,13 +642,23 @@ function renderAnswers(record, container) {
 
     });
 
+    if (list.children.length === 0) {
+
+        container.appendChild(
+            createTextElement("p", "", t.notAvailable)
+        );
+
+        return;
+
+    }
+
     container.appendChild(list);
 
 }
 
 
 // =========================================
-// RENDER HISTORY
+// 6. RENDER HISTORY
 // =========================================
 
 function renderHistory() {
@@ -628,11 +693,9 @@ function renderHistory() {
         "clear-history-button"
     ).style.display = "";
 
-    records.slice().reverse().forEach((record) => {
+    records.slice().reverse().forEach((record, reversedIndex) => {
 
-        const originalIndex = records.findIndex(
-            item => item.id === record.id
-        );
+        const originalIndex = records.length - 1 - reversedIndex;
 
         const card = document.createElement("article");
 
@@ -674,7 +737,7 @@ function renderHistory() {
             createTextElement(
                 "span",
                 "",
-                t.level + ": " + getText(record.level, t.notAvailable)
+                t.level + ": " + getLevel(record.level)
             )
         );
 
@@ -704,7 +767,13 @@ function renderHistory() {
         );
 
         details.appendChild(
-            createTextElement("p", "", getCause(record))
+            createTextElement(
+                "p",
+                "",
+                getDiagnosisText(
+                    record.diagnosis && record.diagnosis.cause
+                )
+            )
         );
 
         details.appendChild(
@@ -712,15 +781,17 @@ function renderHistory() {
         );
 
         details.appendChild(
-            createTextElement("p", "", getSolution(record))
+            createTextElement(
+                "p",
+                "",
+                getDiagnosisText(
+                    record.diagnosis && record.diagnosis.solution
+                )
+            )
         );
 
         details.appendChild(
-            createTextElement(
-                "h4",
-                "",
-                t.verification
-            )
+            createTextElement("h4", "", t.verification)
         );
 
         details.appendChild(
@@ -797,7 +868,7 @@ function renderHistory() {
 
 
 // =========================================
-// CLEAR ALL RECORDS
+// 7. CLEAR ALL RECORDS
 // =========================================
 
 document.getElementById("clear-history-button")
@@ -820,7 +891,7 @@ document.getElementById("clear-history-button")
 
 
 // =========================================
-// LANGUAGE
+// 8. LANGUAGE
 // =========================================
 
 function setLanguage(newLanguage) {
@@ -870,7 +941,7 @@ function setLanguage(newLanguage) {
 
 
 // =========================================
-// LANGUAGE TOGGLE
+// 9. LANGUAGE TOGGLE
 // =========================================
 
 document.getElementById("language-toggle")
@@ -882,7 +953,7 @@ document.getElementById("language-toggle")
 
 
 // =========================================
-// INITIALIZE
+// 10. INITIALIZE
 // =========================================
 
 loadRecords();
