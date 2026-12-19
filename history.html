@@ -1,0 +1,895 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnosis History | FixFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .history-section {
+            padding: 75px 20px;
+            min-height: 75vh;
+        }
+
+        .history-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .history-heading {
+            margin-bottom: 35px;
+        }
+
+        .history-heading p {
+            line-height: 1.9;
+            color: #777584;
+        }
+
+        .history-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .history-count {
+            color: #777584;
+            font-size: 14px;
+        }
+
+        .clear-history-button {
+            padding: 10px 16px;
+            border: 1px solid #DCD6E9;
+            border-radius: 9px;
+            background: transparent;
+            color: #78699F;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .history-card {
+            background: #F8F6FC;
+            border: 1px solid #DCD6E9;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        .history-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .history-card h3 {
+            margin: 0 0 8px;
+            color: #302F3B;
+        }
+
+        .history-date {
+            color: #777584;
+            font-size: 13px;
+        }
+
+        .history-status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #E8E4F1;
+            color: #665783;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .history-meta {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            color: #777584;
+            font-size: 14px;
+        }
+
+        .history-details {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #DCD6E9;
+        }
+
+        .history-details h4 {
+            margin: 15px 0 7px;
+            color: #78699F;
+        }
+
+        .history-details p {
+            margin: 0;
+            line-height: 1.9;
+            color: #302F3B;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .history-details ul {
+            padding-inline-start: 22px;
+            line-height: 2;
+            color: #302F3B;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .details-button,
+        .delete-button {
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .details-button {
+            background: #78699F;
+            color: white;
+            border: none;
+        }
+
+        .delete-button {
+            background: transparent;
+            color: #78699F;
+            border: 1px solid #DCD6E9;
+        }
+
+        .empty-history {
+            text-align: center;
+            padding: 55px 25px;
+            background: #F8F6FC;
+            border: 1px solid #DCD6E9;
+            border-radius: 16px;
+        }
+
+        .empty-history h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty-history p {
+            color: #777584;
+            line-height: 1.9;
+        }
+
+        .back-home-button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 13px 20px;
+            border-radius: 10px;
+            background: #78699F;
+            color: white;
+            text-decoration: none;
+        }
+
+        .empty-history[hidden],
+        .history-list[hidden] {
+            display: none;
+        }
+
+        @media(max-width: 600px) {
+            .history-card {
+                padding: 19px;
+            }
+
+            .history-card-top {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo" style="text-decoration:none;">
+        Fix<span>Flow.</span>
+    </a>
+
+    <nav>
+        <a href="index.html" id="nav-home">Home</a>
+
+        <button class="language" id="language-toggle" type="button">
+            عربي
+        </button>
+    </nav>
+</header>
+
+<main>
+
+<section class="history-section">
+
+    <div class="history-container">
+
+        <div class="tag" id="history-tag">
+            YOUR DIAGNOSIS RECORDS
+        </div>
+
+        <div class="history-heading">
+            <h1 id="page-title">Diagnosis History</h1>
+
+            <p id="page-intro">
+                Review your previous diagnosis sessions and their results.
+            </p>
+        </div>
+
+        <div class="history-toolbar">
+
+            <span class="history-count" id="history-count"></span>
+
+            <button
+                type="button"
+                class="clear-history-button"
+                id="clear-history-button">
+                Clear all records
+            </button>
+
+        </div>
+
+        <div class="history-list" id="history-list"></div>
+
+        <div class="empty-history" id="empty-history" hidden>
+
+            <h2 id="empty-title">No diagnosis records yet.</h2>
+
+            <p id="empty-description">
+                Your completed diagnosis sessions will appear here after you save them.
+            </p>
+
+            <a href="report.html" class="back-home-button" id="start-diagnosis">
+                Start a diagnosis
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer id="footer">
+    © 2026 FixFlow. All rights reserved.
+</footer>
+
+
+<script>
+
+// =========================================
+// STORAGE
+// =========================================
+
+const HISTORY_KEY = "fixflow-diagnosis-history";
+const LANGUAGE_KEY = "fixflow-language";
+
+let language = localStorage.getItem(LANGUAGE_KEY) || "en";
+
+let records = [];
+
+function loadRecords() {
+
+    try {
+
+        const stored = JSON.parse(
+            localStorage.getItem(HISTORY_KEY) || "[]"
+        );
+
+        records = Array.isArray(stored) ? stored : [];
+
+    } catch (error) {
+
+        records = [];
+
+    }
+
+}
+
+
+// =========================================
+// TRANSLATIONS
+// =========================================
+
+const translations = {
+
+    en: {
+        home: "Home",
+        tag: "YOUR DIAGNOSIS RECORDS",
+        title: "Diagnosis History",
+        intro: "Review your previous diagnosis sessions and their results.",
+        count: "Saved records",
+        clear: "Clear all records",
+        emptyTitle: "No diagnosis records yet.",
+        emptyDescription: "Your completed diagnosis sessions will appear here after you save them.",
+        start: "Start a diagnosis",
+        details: "View details",
+        hide: "Hide details",
+        delete: "Delete",
+        confirmDelete: "Are you sure you want to delete this record?",
+        confirmClear: "Are you sure you want to delete all diagnosis records?",
+        resolved: "Resolved",
+        unresolved: "Not resolved",
+        level: "Diagnosis level",
+        date: "Date",
+        problem: "Reported problem",
+        cause: "Possible cause",
+        solution: "Recommended steps",
+        verification: "First verification",
+        additional: "Additional check",
+        answers: "Diagnosis answers",
+        yes: "Yes",
+        no: "No",
+        sometimes: "Sometimes",
+        notAvailable: "Not available",
+        footer: "© 2026 FixFlow. All rights reserved.",
+        invalid: "Saved record"
+    },
+
+    ar: {
+        home: "الرئيسية",
+        tag: "سجلات التشخيص الخاصة بك",
+        title: "سجل التشخيص",
+        intro: "راجِع جلسات التشخيص السابقة والنتائج التي وصلت إليها.",
+        count: "السجلات المحفوظة",
+        clear: "حذف جميع السجلات",
+        emptyTitle: "لا توجد سجلات تشخيص حتى الآن.",
+        emptyDescription: "ستظهر هنا جلسات التشخيص المكتملة بعد حفظها.",
+        start: "ابدأ تشخيصًا جديدًا",
+        details: "عرض التفاصيل",
+        hide: "إخفاء التفاصيل",
+        delete: "حذف",
+        confirmDelete: "هل أنت متأكد من حذف هذا السجل؟",
+        confirmClear: "هل أنت متأكد من حذف جميع سجلات التشخيص؟",
+        resolved: "تم حل المشكلة",
+        unresolved: "لم تُحل المشكلة",
+        level: "مستوى التشخيص",
+        date: "التاريخ",
+        problem: "المشكلة المبلغ عنها",
+        cause: "السبب المحتمل",
+        solution: "الخطوات المقترحة",
+        verification: "التحقق الأول",
+        additional: "الفحص الإضافي",
+        answers: "إجابات التشخيص",
+        yes: "نعم",
+        no: "لا",
+        sometimes: "أحيانًا",
+        notAvailable: "غير متوفر",
+        footer: "© 2026 FixFlow. جميع الحقوق محفوظة.",
+        invalid: "سجل محفوظ"
+    }
+
+};
+
+
+// =========================================
+// HELPER FUNCTIONS
+// =========================================
+
+function getText(value, fallback) {
+
+    if (value === null || value === undefined || value === "") {
+        return fallback;
+    }
+
+    if (typeof value === "string" || typeof value === "number") {
+        return String(value);
+    }
+
+    if (typeof value === "object") {
+
+        const possibleValues = [
+            value.description,
+            value.title,
+            value.name,
+            value.type,
+            value.problem,
+            value.text
+        ];
+
+        for (const item of possibleValues) {
+
+            if (typeof item === "string" && item.trim()) {
+                return item;
+            }
+
+        }
+
+        return JSON.stringify(value, null, 2);
+
+    }
+
+    return fallback;
+
+}
+
+
+function getProblem(record) {
+
+    return getText(
+        record.problem,
+        translations[language].notAvailable
+    );
+
+}
+
+
+function getCause(record) {
+
+    const t = translations[language];
+
+    if (!record.diagnosis || !record.diagnosis.cause) {
+        return t.notAvailable;
+    }
+
+    return t[record.diagnosis.cause] || record.diagnosis.cause;
+
+}
+
+
+function getSolution(record) {
+
+    const t = translations[language];
+
+    if (!record.diagnosis || !record.diagnosis.solution) {
+        return t.notAvailable;
+    }
+
+    return t[record.diagnosis.solution] || record.diagnosis.solution;
+
+}
+
+
+function formatDate(dateValue) {
+
+    if (!dateValue) {
+        return translations[language].notAvailable;
+    }
+
+    const date = new Date(dateValue);
+
+    if (isNaN(date.getTime())) {
+        return translations[language].notAvailable;
+    }
+
+    return date.toLocaleString(
+        language === "ar" ? "ar-SA" : "en-US",
+        {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        }
+    );
+
+}
+
+
+function answerLabel(value) {
+
+    const t = translations[language];
+
+    if (value === "yes") return t.yes;
+    if (value === "no") return t.no;
+    if (value === "sometimes") return t.sometimes;
+
+    return getText(value, t.notAvailable);
+
+}
+
+
+// =========================================
+// CREATE ELEMENT
+// =========================================
+
+function createTextElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    element.textContent = text;
+
+    return element;
+
+}
+
+
+// =========================================
+// RENDER ANSWERS
+// =========================================
+
+function renderAnswers(record, container) {
+
+    const t = translations[language];
+
+    const title = createTextElement(
+        "h4",
+        "",
+        t.answers
+    );
+
+    container.appendChild(title);
+
+    if (!record.answers || typeof record.answers !== "object") {
+
+        container.appendChild(
+            createTextElement("p", "", t.notAvailable)
+        );
+
+        return;
+
+    }
+
+    const list = document.createElement("ul");
+
+    const questionNames = {
+        other_devices: language === "ar"
+            ? "هل توجد أجهزة أخرى متصلة بالشبكة؟"
+            : "Are other devices connected to the network?",
+
+        other_internet: language === "ar"
+            ? "هل يعمل الإنترنت على الأجهزة الأخرى؟"
+            : "Does the internet work on other devices?",
+
+        device_connected: language === "ar"
+            ? "هل جهازك متصل بشبكة Wi-Fi؟"
+            : "Is your device connected to Wi-Fi?",
+
+        network_visible: language === "ar"
+            ? "هل تظهر شبكة Wi-Fi؟"
+            : "Can you see your Wi-Fi network?",
+
+        restart_router: language === "ar"
+            ? "هل أعدت تشغيل الراوتر؟"
+            : "Have you restarted the router?",
+
+        restart_device: language === "ar"
+            ? "هل أعدت تشغيل جهازك؟"
+            : "Have you restarted your device?",
+
+        reconnect_wifi: language === "ar"
+            ? "هل استطعت إعادة الاتصال بالشبكة؟"
+            : "Can you reconnect to Wi-Fi?"
+    };
+
+    Object.entries(record.answers).forEach(([key, value]) => {
+
+        const question = questionNames[key] || key;
+
+        const item = document.createElement("li");
+
+        item.textContent =
+            question + " — " + answerLabel(value);
+
+        list.appendChild(item);
+
+    });
+
+    container.appendChild(list);
+
+}
+
+
+// =========================================
+// RENDER HISTORY
+// =========================================
+
+function renderHistory() {
+
+    const t = translations[language];
+
+    const list = document.getElementById("history-list");
+    const empty = document.getElementById("empty-history");
+
+    list.innerHTML = "";
+
+    document.getElementById("history-count").textContent =
+        t.count + ": " + records.length;
+
+    if (records.length === 0) {
+
+        list.hidden = true;
+        empty.hidden = false;
+
+        document.getElementById(
+            "clear-history-button"
+        ).style.display = "none";
+
+        return;
+
+    }
+
+    list.hidden = false;
+    empty.hidden = true;
+
+    document.getElementById(
+        "clear-history-button"
+    ).style.display = "";
+
+    records.slice().reverse().forEach((record) => {
+
+        const originalIndex = records.findIndex(
+            item => item.id === record.id
+        );
+
+        const card = document.createElement("article");
+
+        card.className = "history-card";
+
+        const top = document.createElement("div");
+        top.className = "history-card-top";
+
+        const heading = document.createElement("div");
+
+        heading.appendChild(
+            createTextElement("h3", "", getProblem(record))
+        );
+
+        heading.appendChild(
+            createTextElement(
+                "span",
+                "history-date",
+                formatDate(record.date)
+            )
+        );
+
+        const status = document.createElement("span");
+
+        status.className = "history-status";
+
+        status.textContent =
+            record.status === "resolved"
+                ? t.resolved
+                : t.unresolved;
+
+        top.append(heading, status);
+
+        const meta = document.createElement("div");
+
+        meta.className = "history-meta";
+
+        meta.appendChild(
+            createTextElement(
+                "span",
+                "",
+                t.level + ": " + getText(record.level, t.notAvailable)
+            )
+        );
+
+        meta.appendChild(
+            createTextElement(
+                "span",
+                "",
+                "ID: " + getText(record.id, t.invalid)
+            )
+        );
+
+        const details = document.createElement("div");
+
+        details.className = "history-details";
+        details.hidden = true;
+
+        details.appendChild(
+            createTextElement("h4", "", t.problem)
+        );
+
+        details.appendChild(
+            createTextElement("p", "", getProblem(record))
+        );
+
+        details.appendChild(
+            createTextElement("h4", "", t.cause)
+        );
+
+        details.appendChild(
+            createTextElement("p", "", getCause(record))
+        );
+
+        details.appendChild(
+            createTextElement("h4", "", t.solution)
+        );
+
+        details.appendChild(
+            createTextElement("p", "", getSolution(record))
+        );
+
+        details.appendChild(
+            createTextElement(
+                "h4",
+                "",
+                t.verification
+            )
+        );
+
+        details.appendChild(
+            createTextElement(
+                "p",
+                "",
+                answerLabel(record.verification)
+            )
+        );
+
+        details.appendChild(
+            createTextElement("h4", "", t.additional)
+        );
+
+        details.appendChild(
+            createTextElement(
+                "p",
+                "",
+                answerLabel(record.additionalCheck)
+            )
+        );
+
+        renderAnswers(record, details);
+
+        const actions = document.createElement("div");
+
+        actions.className = "history-actions";
+
+        const detailsButton = document.createElement("button");
+
+        detailsButton.type = "button";
+        detailsButton.className = "details-button";
+        detailsButton.textContent = t.details;
+
+        detailsButton.addEventListener("click", function() {
+
+            details.hidden = !details.hidden;
+
+            detailsButton.textContent =
+                details.hidden ? t.details : t.hide;
+
+        });
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = t.delete;
+
+        deleteButton.addEventListener("click", function() {
+
+            if (!confirm(t.confirmDelete)) return;
+
+            records.splice(originalIndex, 1);
+
+            localStorage.setItem(
+                HISTORY_KEY,
+                JSON.stringify(records)
+            );
+
+            renderHistory();
+
+        });
+
+        actions.append(detailsButton, deleteButton);
+
+        card.append(top, meta, details, actions);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+// =========================================
+// CLEAR ALL RECORDS
+// =========================================
+
+document.getElementById("clear-history-button")
+    .addEventListener("click", function() {
+
+        const t = translations[language];
+
+        if (!confirm(t.confirmClear)) return;
+
+        records = [];
+
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(records)
+        );
+
+        renderHistory();
+
+    });
+
+
+// =========================================
+// LANGUAGE
+// =========================================
+
+function setLanguage(newLanguage) {
+
+    if (!translations[newLanguage]) return;
+
+    language = newLanguage;
+
+    localStorage.setItem(LANGUAGE_KEY, language);
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    const t = translations[language];
+
+    document.getElementById("nav-home").textContent = t.home;
+
+    document.getElementById("history-tag").textContent = t.tag;
+
+    document.getElementById("page-title").textContent = t.title;
+
+    document.getElementById("page-intro").textContent = t.intro;
+
+    document.getElementById("clear-history-button").textContent =
+        t.clear;
+
+    document.getElementById("empty-title").textContent =
+        t.emptyTitle;
+
+    document.getElementById("empty-description").textContent =
+        t.emptyDescription;
+
+    document.getElementById("start-diagnosis").textContent =
+        t.start;
+
+    document.getElementById("footer").textContent =
+        t.footer;
+
+    document.getElementById("language-toggle").textContent =
+        language === "ar" ? "English" : "عربي";
+
+    renderHistory();
+
+}
+
+
+// =========================================
+// LANGUAGE TOGGLE
+// =========================================
+
+document.getElementById("language-toggle")
+    .addEventListener("click", function() {
+
+        setLanguage(language === "en" ? "ar" : "en");
+
+    });
+
+
+// =========================================
+// INITIALIZE
+// =========================================
+
+loadRecords();
+
+setLanguage(language);
+
+</script>
+
+</body>
+</html>
