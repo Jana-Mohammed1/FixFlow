@@ -178,6 +178,38 @@
             line-height: 2;
         }
 
+        .history-button,
+        .stay-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .history-button {
+            border: none;
+            background: #78699F;
+            color: white;
+        }
+
+        .history-button:hover {
+            background: #665783;
+        }
+
+        .stay-button {
+            border: 1px solid #BEB2DF;
+            background: white;
+            color: #302F3B;
+        }
+
+        .stay-button:hover {
+            background: #E8E4F1;
+        }
+
         .disclaimer {
             color: #777584;
             font-size: 13px;
@@ -340,6 +372,7 @@ let additionalAnswer = null;
 
 let diagnosisCompleted = false;
 let recordSaved = false;
+let showNavigationChoices = false;
 
 
 // =========================================
@@ -431,6 +464,10 @@ en: {
     statusResolved: "Resolved",
     statusUnresolved: "Not resolved",
 
+    viewHistory: "View Diagnosis History",
+    stayHere: "Stay on This Page",
+    stayMessage: "You can continue viewing your diagnosis results.",
+
     footer: "© 2026 FixFlow. All rights reserved."
 
 },
@@ -517,6 +554,10 @@ ar: {
 
     statusResolved: "تم الحل",
     statusUnresolved: "لم تُحل المشكلة",
+
+    viewHistory: "عرض سجل التشخيص",
+    stayHere: "البقاء في صفحة النتائج",
+    stayMessage: "يمكنك متابعة الاطلاع على نتائج التشخيص هنا.",
 
     footer: "© 2026 FixFlow. جميع الحقوق محفوظة."
 
@@ -780,7 +821,6 @@ document.getElementById("next-button")
 
 function analyzeAnswers() {
 
-    // Internet unavailable on other devices
     if (
         answers.other_internet === "no" ||
         answers.other_internet === "sometimes"
@@ -803,7 +843,6 @@ function analyzeAnswers() {
 
     }
 
-    // Device is not connected
     if (answers.device_connected === "no") {
 
         if (answers.network_visible === "no") {
@@ -822,7 +861,6 @@ function analyzeAnswers() {
 
     }
 
-    // Network settings
     if (
         level === "advanced" &&
         answers.ip_settings === "no"
@@ -835,7 +873,6 @@ function analyzeAnswers() {
 
     }
 
-    // Wi-Fi reconnect problem
     if (answers.reconnect_wifi === "no") {
 
         return {
@@ -845,7 +882,6 @@ function analyzeAnswers() {
 
     }
 
-    // Other devices work but this one does not
     if (
         answers.other_internet === "yes" ||
         answers.device_connected === "yes"
@@ -971,6 +1007,7 @@ function renderVerification() {
 
         diagnosisCompleted = true;
         recordSaved = false;
+        showNavigationChoices = false;
 
         showCompletion();
 
@@ -983,6 +1020,7 @@ function renderVerification() {
 
         diagnosisCompleted = false;
         recordSaved = false;
+        showNavigationChoices = false;
 
         renderAdditionalDiagnosis();
 
@@ -1045,6 +1083,7 @@ function renderAdditionalDiagnosis() {
         additionalAnswer = "yes";
         diagnosisCompleted = true;
         recordSaved = false;
+        showNavigationChoices = false;
 
         showCompletion();
 
@@ -1055,6 +1094,7 @@ function renderAdditionalDiagnosis() {
         additionalAnswer = "no";
         diagnosisCompleted = true;
         recordSaved = false;
+        showNavigationChoices = false;
 
         showCompletion();
 
@@ -1215,7 +1255,7 @@ function saveDiagnosisRecord() {
 
 
 // =========================================
-// 16. SAVE BUTTON
+// 16. SAVE BUTTON AND OPTIONAL NAVIGATION
 // =========================================
 
 function renderSaveButton() {
@@ -1252,8 +1292,52 @@ function renderSaveButton() {
     const message = document.createElement("p");
     message.className = "saved-message";
 
+    const navigationContainer = document.createElement("div");
+
+    function renderNavigationChoices() {
+
+        navigationContainer.innerHTML = "";
+
+        if (!recordSaved || !showNavigationChoices) {
+            return;
+        }
+
+        const historyButton = document.createElement("button");
+
+        historyButton.type = "button";
+        historyButton.className = "history-button";
+        historyButton.textContent = getText("viewHistory");
+
+        historyButton.addEventListener("click", function() {
+            window.location.href = "history.html";
+        });
+
+        const stayButton = document.createElement("button");
+
+        stayButton.type = "button";
+        stayButton.className = "stay-button";
+        stayButton.textContent = getText("stayHere");
+
+        stayButton.addEventListener("click", function() {
+
+            showNavigationChoices = false;
+
+            navigationContainer.innerHTML = "";
+
+            message.textContent = getText("stayMessage");
+
+        });
+
+        navigationContainer.append(historyButton, stayButton);
+
+    }
+
     if (recordSaved) {
+
         message.textContent = getText("saved");
+
+        renderNavigationChoices();
+
     }
 
     button.addEventListener("click", function() {
@@ -1271,6 +1355,10 @@ function renderSaveButton() {
 
             message.textContent = getText("saved");
 
+            showNavigationChoices = true;
+
+            renderNavigationChoices();
+
         } else {
 
             message.textContent = getText("saveError");
@@ -1279,7 +1367,13 @@ function renderSaveButton() {
 
     });
 
-    summary.append(title, status, button, message);
+    summary.append(
+        title,
+        status,
+        button,
+        message,
+        navigationContainer
+    );
 
     container.appendChild(summary);
 
