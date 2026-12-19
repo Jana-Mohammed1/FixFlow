@@ -193,7 +193,11 @@
 
                 </button>
 
-                <p id="form-message" class="form-message"></p>
+                <p
+                    id="form-message"
+                    class="form-message"
+                    style="display: none;">
+                </p>
 
             </form>
 
@@ -407,17 +411,17 @@
                 const element =
                     document.getElementById(id);
 
-                if (element) {
+                if (id === "description-placeholder") {
 
-                    if (id === "description-placeholder") {
+                    document.getElementById("description").placeholder = value;
 
-                        element.placeholder = value;
+                } else if (id === "form-message") {
 
-                    } else {
+                    return;
 
-                        element.textContent = value;
+                } else if (element) {
 
-                    }
+                    element.textContent = value;
 
                 }
 
@@ -441,6 +445,8 @@
     }
 
 
+    // Form Submission
+
     document.getElementById("problem-form")
         .addEventListener("submit", function(event) {
 
@@ -449,11 +455,17 @@
             const message =
                 translations[currentLanguage]["form-message"];
 
-            document.getElementById("form-message")
-                .textContent = message;
+            const messageElement =
+                document.getElementById("form-message");
+
+            messageElement.textContent = message;
+
+            messageElement.style.display = "block";
 
         });
 
+
+    // Set saved language when page loads
 
     setLanguage(currentLanguage);
 
