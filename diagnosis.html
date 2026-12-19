@@ -76,6 +76,7 @@
             border-radius: 16px;
             margin: 30px 0;
             line-height: 1.9;
+            overflow-wrap: anywhere;
         }
 
         .problem-summary p {
@@ -87,6 +88,19 @@
             border: none;
             cursor: pointer;
             font-family: inherit;
+        }
+
+        .start-diagnosis:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #diagnosis-message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            line-height: 1.8;
+            color: #78699F;
+            background: #F0EDF8;
         }
 
         @media (max-width: 650px) {
@@ -189,7 +203,7 @@
                         name="level"
                         value="basic">
 
-                    <h3>Basic</h3>
+                    <h3 id="basic-title">Basic</h3>
 
                     <p id="basic-description">
                         Simple checks and guided questions.
@@ -205,7 +219,7 @@
                         name="level"
                         value="intermediate">
 
-                    <h3>Intermediate</h3>
+                    <h3 id="intermediate-title">Intermediate</h3>
 
                     <p id="intermediate-description">
                         More detailed troubleshooting.
@@ -221,7 +235,7 @@
                         name="level"
                         value="advanced">
 
-                    <h3>Advanced</h3>
+                    <h3 id="advanced-title">Advanced</h3>
 
                     <p id="advanced-description">
                         Deeper technical investigation.
@@ -243,6 +257,8 @@
 
             <p
                 id="diagnosis-message"
+                role="alert"
+                aria-live="polite"
                 style="display:none; margin-top:20px;">
             </p>
 
@@ -265,34 +281,30 @@
 // =========================================
 
 const LANGUAGE_KEY = "fixflow-language";
-
 const PROBLEM_KEY = "fixflow-problem";
-
 const LEVEL_KEY = "fixflow-diagnosis-level";
-
-const problem = JSON.parse(
-    localStorage.getItem(PROBLEM_KEY) || "null"
-);
+const ANSWERS_KEY = "fixflow-diagnosis-answers";
 
 let currentLanguage =
     localStorage.getItem(LANGUAGE_KEY) || "en";
 
+if (!["en", "ar"].includes(currentLanguage)) {
+    currentLanguage = "en";
+}
+
 
 // =========================================
-// CHECK PROBLEM DATA
+// READ PROBLEM DATA
 // =========================================
 
-if (!problem) {
+let problem = null;
 
-    document.getElementById("diagnosis-message").textContent =
-        currentLanguage === "ar"
-            ? "لم نعثر على بيانات البلاغ. يرجى تقديم المشكلة أولًا."
-            : "No problem information found. Please submit a report first.";
-
-    document.getElementById("diagnosis-message").style.display = "block";
-
-    document.getElementById("start-button").disabled = true;
-
+try {
+    problem = JSON.parse(
+        localStorage.getItem(PROBLEM_KEY) || "null"
+    );
+} catch (error) {
+    console.error("Invalid problem data:", error);
 }
 
 
@@ -308,32 +320,47 @@ const translations = {
         "diagnosis-tag": "DIAGNOSIS PROCESS",
         "diagnosis-title": "Let's find the cause.",
         "diagnosis-intro": "Review your problem and choose your preferred diagnosis level.",
+
         "summary-title": "Your Problem Summary",
         "summary-category-label": "Category:",
         "summary-device-label": "Device:",
         "summary-duration-label": "Started:",
         "summary-description-label": "Description:",
+
         "level-title": "Choose Diagnosis Level",
+
+        "basic-title": "Basic",
+        "intermediate-title": "Intermediate",
+        "advanced-title": "Advanced",
+
         "basic-description": "Simple checks and guided questions.",
         "intermediate-description": "More detailed troubleshooting.",
         "advanced-description": "Deeper technical investigation.",
+
         "start-button": "Start Diagnosis →",
+
         "footer": "© 2026 FixFlow. All rights reserved.",
+
         "category-network": "Internet & Network",
         "category-hardware": "Devices & Hardware",
         "category-software": "Software & Applications",
         "category-other": "Other Technical Issues",
+
         "device-computer": "Computer / Laptop",
         "device-phone": "Smartphone / Tablet",
         "device-router": "Router / Network Device",
         "device-other": "Other",
+
         "duration-now": "Just now",
         "duration-today": "Earlier today",
         "duration-days": "A few days ago",
         "duration-week": "More than a week ago",
-        "missing-level": "Please choose a diagnosis level."
+
+        "missing-level": "Please choose a diagnosis level.",
+        "missing-problem": "No problem information found. Please submit a report first."
 
     },
+
 
     ar: {
 
@@ -341,30 +368,44 @@ const translations = {
         "diagnosis-tag": "عملية التشخيص",
         "diagnosis-title": "لنكتشف سبب المشكلة.",
         "diagnosis-intro": "راجع تفاصيل مشكلتك واختر مستوى التشخيص المناسب لك.",
+
         "summary-title": "ملخص المشكلة",
         "summary-category-label": "نوع المشكلة:",
         "summary-device-label": "الجهاز:",
         "summary-duration-label": "بداية المشكلة:",
         "summary-description-label": "وصف المشكلة:",
+
         "level-title": "اختر مستوى التشخيص",
+
+        "basic-title": "أساسي",
+        "intermediate-title": "متوسط",
+        "advanced-title": "متقدم",
+
         "basic-description": "فحوصات بسيطة وأسئلة إرشادية.",
         "intermediate-description": "خطوات فحص أكثر تفصيلًا.",
         "advanced-description": "تحليل تقني أكثر تعمقًا.",
+
         "start-button": "ابدأ التشخيص ←",
+
         "footer": "© 2026 FixFlow. جميع الحقوق محفوظة.",
+
         "category-network": "الإنترنت والشبكات",
         "category-hardware": "الأجهزة والمكونات المادية",
         "category-software": "البرامج والتطبيقات",
         "category-other": "مشكلات تقنية أخرى",
+
         "device-computer": "كمبيوتر / لابتوب",
         "device-phone": "هاتف ذكي / جهاز لوحي",
         "device-router": "جهاز التوجيه / جهاز شبكي",
         "device-other": "جهاز آخر",
+
         "duration-now": "منذ قليل",
         "duration-today": "في وقت سابق اليوم",
         "duration-days": "منذ عدة أيام",
         "duration-week": "منذ أكثر من أسبوع",
-        "missing-level": "يرجى اختيار مستوى التشخيص."
+
+        "missing-level": "يرجى اختيار مستوى التشخيص.",
+        "missing-problem": "لم نعثر على بيانات البلاغ. يرجى تقديم المشكلة أولًا."
 
     }
 
@@ -377,19 +418,69 @@ const translations = {
 
 function displayProblem() {
 
-    if (!problem) return;
+    const categoryElement =
+        document.getElementById("summary-category");
 
-    document.getElementById("summary-category").textContent =
-        translations[currentLanguage]["category-" + problem.category] || problem.category;
+    const deviceElement =
+        document.getElementById("summary-device");
 
-    document.getElementById("summary-device").textContent =
-        translations[currentLanguage]["device-" + problem.device] || problem.device;
+    const durationElement =
+        document.getElementById("summary-duration");
 
-    document.getElementById("summary-duration").textContent =
-        translations[currentLanguage]["duration-" + problem.duration] || problem.duration;
+    const descriptionElement =
+        document.getElementById("summary-description");
 
-    document.getElementById("summary-description").textContent =
-        problem.description;
+    if (!problem || typeof problem !== "object") {
+
+        categoryElement.textContent = "-";
+        deviceElement.textContent = "-";
+        durationElement.textContent = "-";
+        descriptionElement.textContent = "-";
+
+        return;
+    }
+
+    const t = translations[currentLanguage];
+
+    categoryElement.textContent =
+        t["category-" + problem.category] ||
+        problem.category ||
+        "-";
+
+    deviceElement.textContent =
+        t["device-" + problem.device] ||
+        problem.device ||
+        "-";
+
+    durationElement.textContent =
+        t["duration-" + problem.duration] ||
+        problem.duration ||
+        "-";
+
+    descriptionElement.textContent =
+        problem.description || "-";
+
+}
+
+
+// =========================================
+// SHOW MESSAGE
+// =========================================
+
+function showMessage(message) {
+
+    const element =
+        document.getElementById("diagnosis-message");
+
+    element.textContent = message;
+    element.style.display = "block";
+
+}
+
+function hideMessage() {
+
+    document.getElementById("diagnosis-message")
+        .style.display = "none";
 
 }
 
@@ -418,7 +509,8 @@ function setLanguage(language) {
     Object.entries(translations[language]).forEach(
         ([id, value]) => {
 
-            const element = document.getElementById(id);
+            const element =
+                document.getElementById(id);
 
             if (element) {
                 element.textContent = value;
@@ -427,10 +519,13 @@ function setLanguage(language) {
         }
     );
 
-    document.getElementById("language-toggle").textContent =
-        language === "ar" ? "English" : "عربي";
+    document.getElementById("language-toggle")
+        .textContent =
+            language === "ar" ? "English" : "عربي";
 
     displayProblem();
+
+    hideMessage();
 
 }
 
@@ -459,14 +554,39 @@ document.querySelectorAll('input[name="level"]')
         input.addEventListener("change", function() {
 
             document.querySelectorAll(".level-card")
-                .forEach(card => card.classList.remove("selected"));
+                .forEach(function(card) {
+
+                    card.classList.remove("selected");
+
+                });
 
             input.closest(".level-card")
                 .classList.add("selected");
 
+            hideMessage();
+
         });
 
     });
+
+
+// =========================================
+// CHECK PROBLEM DATA
+// =========================================
+
+if (
+    !problem ||
+    typeof problem !== "object" ||
+    !problem.description
+) {
+
+    showMessage(
+        translations[currentLanguage]["missing-problem"]
+    );
+
+    document.getElementById("start-button").disabled = true;
+
+}
 
 
 // =========================================
@@ -477,41 +597,54 @@ document.getElementById("start-button")
     .addEventListener("click", function() {
 
         const selectedLevel =
-            document.querySelector('input[name="level"]:checked');
+            document.querySelector(
+                'input[name="level"]:checked'
+            );
 
-        const message =
-            document.getElementById("diagnosis-message");
+        if (!problem || !problem.description) {
 
-        if (!selectedLevel) {
-
-            message.textContent =
-                translations[currentLanguage]["missing-level"];
-
-            message.style.display = "block";
+            showMessage(
+                translations[currentLanguage]["missing-problem"]
+            );
 
             return;
 
         }
 
+        if (!selectedLevel) {
+
+            showMessage(
+                translations[currentLanguage]["missing-level"]
+            );
+
+            return;
+
+        }
+
+        // Save selected diagnosis level
         localStorage.setItem(
             LEVEL_KEY,
             selectedLevel.value
         );
 
-        // Clear previous diagnosis answers
-        localStorage.removeItem("fixflow-diagnosis-answers");
+        // Save the language used in this session
+        localStorage.setItem(
+            "fixflow-session-language",
+            currentLanguage
+        );
+
+        // Clear answers from previous diagnosis
+        localStorage.removeItem(ANSWERS_KEY);
 
         // Move to diagnosis questions
         window.location.href = "questions.html";
 
     });
 
+
 // =========================================
 // INITIALIZE
 // =========================================
-
-document.getElementById("language-toggle")
-    .addEventListener("click", function() {});
 
 setLanguage(currentLanguage);
 
