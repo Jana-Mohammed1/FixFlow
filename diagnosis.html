@@ -498,15 +498,13 @@ document.getElementById("start-button")
             selectedLevel.value
         );
 
-        message.textContent =
-            currentLanguage === "ar"
-                ? "تم حفظ مستوى التشخيص بنجاح."
-                : "Diagnosis level saved successfully.";
+        // Clear previous diagnosis answers
+        localStorage.removeItem("fixflow-diagnosis-answers");
 
-        message.style.display = "block";
+        // Move to diagnosis questions
+        window.location.href = "questions.html";
 
     });
-
 
 // =========================================
 // INITIALIZE
