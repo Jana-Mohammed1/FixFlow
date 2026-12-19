@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 
@@ -102,9 +103,38 @@
             color: #302F3B;
         }
 
+        .back-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
         .question-message {
             margin-top: 20px;
             color: #78699F;
+            line-height: 2;
+            white-space: pre-line;
+        }
+
+        .result-section {
+            background: #E8E4F1;
+            padding: 22px;
+            border-radius: 14px;
+            margin-top: 20px;
+            line-height: 2;
+        }
+
+        .result-section h3 {
+            margin-bottom: 8px;
+        }
+
+        .result-section p {
+            margin: 0;
+        }
+
+        .disclaimer {
+            color: #777584;
+            font-size: 13px;
+            margin-top: 20px;
         }
 
         @media(max-width: 600px) {
@@ -150,7 +180,7 @@
     </h1>
 
     <p id="page-intro">
-        Answer the following questions to help identify the cause.
+        Your answers will guide the diagnosis.
     </p>
 
     <div class="question-progress">
@@ -164,6 +194,8 @@
         <h2 id="question-title"></h2>
 
         <div class="question-options" id="question-options"></div>
+
+        <div id="result-container"></div>
 
         <p class="question-message" id="question-message"></p>
 
@@ -211,6 +243,15 @@ const problem = JSON.parse(
 
 const level = localStorage.getItem(LEVEL_KEY);
 
+let answers = JSON.parse(
+    localStorage.getItem(ANSWERS_KEY) || "{}"
+);
+
+let history = [];
+let currentQuestion = "other_devices";
+let selectedAnswer = null;
+let finished = false;
+
 
 // =========================================
 // TRANSLATIONS
@@ -222,22 +263,38 @@ const translations = {
         home: "Home",
         tag: "DIAGNOSIS IN PROGRESS",
         title: "Let's investigate the problem.",
-        intro: "Answer the following questions to help identify the cause.",
+        intro: "Your answers will guide the diagnosis.",
         question: "Question",
         next: "Next →",
         back: "Back",
-        finish: "Finish",
         choose: "Please select an answer.",
         missing: "Problem information or diagnosis level is missing.",
+        unsupported: "This diagnosis level is not available yet. Please select Basic.",
+        resultTitle: "Initial Diagnosis Results",
+        resultIntro: "Based on your answers, here are the possible causes and recommended next steps.",
+        causeTitle: "Possible cause",
+        solutionTitle: "Recommended next steps",
+        disclaimer: "This is an initial assessment, not a confirmed technical diagnosis.",
         q1: "Are other devices connected to the same network?",
         q2: "Does the internet work on those devices?",
-        q3: "What connection are you currently using?",
-        q4: "Can you restart the router?",
+        q3: "Is your device connected to Wi-Fi?",
+        q4: "Can you see your Wi-Fi network name?",
+        q5: "Have you restarted your router?",
+        q6: "Have you restarted your device?",
+        q7: "Can you reconnect to the Wi-Fi network?",
         yes: "Yes",
         no: "No",
         sometimes: "Sometimes",
-        wifi: "Wi-Fi",
-        ethernet: "Ethernet cable",
+        cause_router: "The problem may be related to the router or internet service.",
+        cause_device: "The issue may be limited to the affected device.",
+        cause_wifi: "The Wi-Fi connection or router wireless signal may be unavailable.",
+        cause_connection: "The device may not be properly connected to the network.",
+        cause_unknown: "More information is needed to identify the possible cause.",
+        solution_router: "Restart the router safely. Wait for it to reconnect, then test the internet on more than one device. If the issue continues, contact your internet service provider.",
+        solution_device: "Restart the affected device. Check its Wi-Fi settings and reconnect to the network. If other devices work normally but this one does not, the issue may be device-specific.",
+        solution_wifi: "Check whether the router is powered on and its Wi-Fi indicator is active. Restart the router if appropriate. If the network name remains unavailable, contact your internet service provider.",
+        solution_connect: "Open your device's Wi-Fi settings, select the correct network, and reconnect using the correct password. If it still fails, restart the device.",
+        solution_unknown: "Check the router status, confirm the network connection, and gather more details before making a technical conclusion.",
         footer: "© 2026 FixFlow. All rights reserved."
     },
 
@@ -245,22 +302,38 @@ const translations = {
         home: "الرئيسية",
         tag: "التشخيص قيد التنفيذ",
         title: "لنبدأ بفحص المشكلة.",
-        intro: "أجب عن الأسئلة التالية لمساعدتنا في تحديد السبب.",
+        intro: "إجاباتك ستساعدنا في تحديد المسار المناسب للتشخيص.",
         question: "السؤال",
         next: "التالي ←",
         back: "السابق",
-        finish: "إنهاء",
         choose: "يرجى اختيار إجابة.",
         missing: "بيانات المشكلة أو مستوى التشخيص غير موجودة.",
+        unsupported: "نعمل حاليًا على تطوير هذا المستوى من التشخيص. يرجى اختيار Basic.",
+        resultTitle: "نتائج التشخيص الأولية",
+        resultIntro: "بناءً على إجاباتك، هذه الأسباب المحتملة والخطوات المقترحة.",
+        causeTitle: "السبب المحتمل",
+        solutionTitle: "الخطوات المقترحة",
+        disclaimer: "هذا تقييم أولي وليس تشخيصًا تقنيًا مؤكدًا.",
         q1: "هل توجد أجهزة أخرى متصلة بالشبكة نفسها؟",
         q2: "هل يعمل الإنترنت على تلك الأجهزة؟",
-        q3: "ما نوع الاتصال الذي تستخدمه حاليًا؟",
-        q4: "هل يمكنك إعادة تشغيل جهاز التوجيه (الراوتر)؟",
+        q3: "هل جهازك متصل بشبكة Wi-Fi؟",
+        q4: "هل يظهر اسم شبكة Wi-Fi في جهازك؟",
+        q5: "هل سبق أن أعدت تشغيل جهاز التوجيه (الراوتر)؟",
+        q6: "هل سبق أن أعدت تشغيل جهازك؟",
+        q7: "هل تستطيع إعادة الاتصال بشبكة Wi-Fi؟",
         yes: "نعم",
         no: "لا",
         sometimes: "أحيانًا",
-        wifi: "واي فاي",
-        ethernet: "كابل إيثرنت",
+        cause_router: "قد تكون المشكلة مرتبطة بالراوتر أو بخدمة الإنترنت.",
+        cause_device: "قد تكون المشكلة محصورة في الجهاز المتأثر.",
+        cause_wifi: "قد تكون المشكلة في اتصال Wi-Fi أو في بث الشبكة اللاسلكية من الراوتر.",
+        cause_connection: "قد لا يكون الجهاز متصلًا بالشبكة بالشكل الصحيح.",
+        cause_unknown: "نحتاج إلى معلومات إضافية لتحديد السبب المحتمل.",
+        solution_router: "أعد تشغيل الراوتر بطريقة آمنة، وانتظر حتى يستعيد اتصاله، ثم اختبر الإنترنت على أكثر من جهاز. إذا استمرت المشكلة، تواصل مع مزود خدمة الإنترنت.",
+        solution_device: "أعد تشغيل الجهاز المتأثر، وافحص إعدادات Wi-Fi ثم أعد الاتصال بالشبكة. إذا كانت بقية الأجهزة تعمل بشكل طبيعي، فقد تكون المشكلة خاصة بهذا الجهاز.",
+        solution_wifi: "تأكد من تشغيل الراوتر وظهور مؤشر Wi-Fi. أعد تشغيله إذا كان ذلك مناسبًا. إذا استمر اختفاء اسم الشبكة، تواصل مع مزود الخدمة.",
+        solution_connect: "افتح إعدادات Wi-Fi في جهازك، واختر الشبكة الصحيحة، ثم أعد الاتصال باستخدام كلمة المرور الصحيحة. إذا لم ينجح ذلك، أعد تشغيل الجهاز.",
+        solution_unknown: "افحص حالة الراوتر وتأكد من الاتصال بالشبكة، واجمع معلومات إضافية قبل تحديد السبب.",
         footer: "© 2026 FixFlow. جميع الحقوق محفوظة."
     }
 
@@ -268,62 +341,89 @@ const translations = {
 
 
 // =========================================
-// QUESTIONS
+// QUESTION DATABASE
 // =========================================
 
-const questions = [
+const questions = {
 
-    {
-        id: "other_devices",
+    other_devices: {
         title: "q1",
-        options: [
-            { value: "yes", label: "yes" },
-            { value: "no", label: "no" }
-        ]
+        options: ["yes", "no"]
     },
 
-    {
-        id: "internet_other_devices",
+    other_internet: {
         title: "q2",
-        options: [
-            { value: "yes", label: "yes" },
-            { value: "no", label: "no" },
-            { value: "sometimes", label: "sometimes" }
-        ]
+        options: ["yes", "no", "sometimes"]
     },
 
-    {
-        id: "connection_type",
+    device_connected: {
         title: "q3",
-        options: [
-            { value: "wifi", label: "wifi" },
-            { value: "ethernet", label: "ethernet" }
-        ]
+        options: ["yes", "no"]
     },
 
-    {
-        id: "restart_router",
+    network_visible: {
         title: "q4",
-        options: [
-            { value: "yes", label: "yes" },
-            { value: "no", label: "no" }
-        ]
+        options: ["yes", "no"]
+    },
+
+    restart_router: {
+        title: "q5",
+        options: ["yes", "no"]
+    },
+
+    restart_device: {
+        title: "q6",
+        options: ["yes", "no"]
+    },
+
+    reconnect_wifi: {
+        title: "q7",
+        options: ["yes", "no"]
     }
 
-];
+};
 
 
 // =========================================
-// STATE
+// CONDITIONAL QUESTION FLOW
 // =========================================
 
-let currentQuestion = 0;
+function getNextQuestion(id, answer) {
 
-let answers = JSON.parse(
-    localStorage.getItem(ANSWERS_KEY) || "{}"
-);
+    switch (id) {
 
-let selectedAnswer = null;
+        case "other_devices":
+            return answer === "yes"
+                ? "other_internet"
+                : "device_connected";
+
+        case "other_internet":
+            return answer === "yes"
+                ? "device_connected"
+                : "restart_router";
+
+        case "device_connected":
+            return answer === "yes"
+                ? "restart_device"
+                : "network_visible";
+
+        case "network_visible":
+            return answer === "yes"
+                ? "reconnect_wifi"
+                : "restart_router";
+
+        case "reconnect_wifi":
+            return "restart_device";
+
+        case "restart_router":
+        case "restart_device":
+            return null;
+
+        default:
+            return null;
+    }
+
+}
 
 
 // =========================================
@@ -333,38 +433,43 @@ let selectedAnswer = null;
 function renderQuestion() {
 
     const t = translations[language];
-
     const question = questions[currentQuestion];
+
+    if (!question) return;
 
     document.getElementById("question-title").textContent =
         t[question.title];
 
     document.getElementById("question-counter").textContent =
-        `${t.question} ${currentQuestion + 1} / ${questions.length}`;
+        t.question + " " + (history.length + 1);
 
     document.getElementById("progress-fill").style.width =
-        ((currentQuestion + 1) / questions.length * 100) + "%";
+        Math.min((history.length + 1) / 5 * 100, 95) + "%";
 
-    document.getElementById("question-options").innerHTML = "";
+    const optionsContainer =
+        document.getElementById("question-options");
 
-    selectedAnswer = answers[question.id] || null;
+    optionsContainer.innerHTML = "";
 
-    question.options.forEach(option => {
+    document.getElementById("result-container").innerHTML = "";
+
+    selectedAnswer = answers[currentQuestion] || null;
+
+    question.options.forEach(value => {
 
         const button = document.createElement("button");
 
         button.type = "button";
         button.className = "option-button";
+        button.textContent = t[value];
 
-        button.textContent = t[option.label];
-
-        if (selectedAnswer === option.value) {
+        if (selectedAnswer === value) {
             button.classList.add("selected");
         }
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click", function() {
 
-            selectedAnswer = option.value;
+            selectedAnswer = value;
 
             document.querySelectorAll(".option-button")
                 .forEach(item => item.classList.remove("selected"));
@@ -373,20 +478,36 @@ function renderQuestion() {
 
         });
 
-        document.getElementById("question-options")
-            .appendChild(button);
+        optionsContainer.appendChild(button);
 
     });
 
-    document.getElementById("back-button").disabled =
-        currentQuestion === 0;
-
-    document.getElementById("next-button").textContent =
-        currentQuestion === questions.length - 1
-            ? t.finish
-            : t.next;
-
     document.getElementById("question-message").textContent = "";
+
+    document.getElementById("back-button").disabled =
+        history.length === 0;
+
+    document.getElementById("back-button").style.display = "";
+
+    document.getElementById("next-button").style.display = "";
+
+    document.getElementById("next-button").textContent = t.next;
+
+}
+
+
+// =========================================
+// SAVE ANSWER
+// =========================================
+
+function saveAnswer() {
+
+    answers[currentQuestion] = selectedAnswer;
+
+    localStorage.setItem(
+        ANSWERS_KEY,
+        JSON.stringify(answers)
+    );
 
 }
 
@@ -397,6 +518,8 @@ function renderQuestion() {
 
 document.getElementById("next-button")
     .addEventListener("click", function() {
+
+        if (finished) return;
 
         const t = translations[language];
 
@@ -409,40 +532,24 @@ document.getElementById("next-button")
 
         }
 
-        answers[questions[currentQuestion].id] = selectedAnswer;
+        saveAnswer();
 
-        localStorage.setItem(
-            ANSWERS_KEY,
-            JSON.stringify(answers)
+        const nextQuestion = getNextQuestion(
+            currentQuestion,
+            selectedAnswer
         );
 
-        if (currentQuestion < questions.length - 1) {
+        history.push(currentQuestion);
 
-            currentQuestion++;
+        if (nextQuestion) {
+
+            currentQuestion = nextQuestion;
 
             renderQuestion();
 
         } else {
 
-            document.getElementById("question-title").textContent =
-                language === "ar"
-                    ? "اكتملت مرحلة الأسئلة الأولية."
-                    : "Initial questions completed.";
-
-            document.getElementById("question-options").innerHTML = "";
-
-            document.getElementById("question-counter").textContent = "";
-
-            document.getElementById("progress-fill").style.width = "100%";
-
-            document.getElementById("question-message").textContent =
-                language === "ar"
-                    ? "تم حفظ إجاباتك. سننتقل في الخطوة القادمة إلى تحليل النتائج."
-                    : "Your answers have been saved. Next, we will analyze the results.";
-
-            document.getElementById("next-button").style.display = "none";
-
-            document.getElementById("back-button").style.display = "none";
+            showResults();
 
         }
 
@@ -456,9 +563,11 @@ document.getElementById("next-button")
 document.getElementById("back-button")
     .addEventListener("click", function() {
 
-        if (currentQuestion > 0) {
+        if (history.length > 0) {
 
-            currentQuestion--;
+            finished = false;
+
+            currentQuestion = history.pop();
 
             renderQuestion();
 
@@ -468,10 +577,139 @@ document.getElementById("back-button")
 
 
 // =========================================
+// ANALYZE ANSWERS
+// =========================================
+
+function analyzeAnswers() {
+
+    if (
+        answers.other_internet === "no" ||
+        answers.other_internet === "sometimes"
+    ) {
+
+        return {
+            cause: "cause_router",
+            solution: "solution_router"
+        };
+
+    }
+
+    if (
+        answers.device_connected === "no" &&
+        answers.network_visible === "no"
+    ) {
+
+        return {
+            cause: "cause_wifi",
+            solution: "solution_wifi"
+        };
+
+    }
+
+    if (
+        answers.device_connected === "no" &&
+        answers.network_visible === "yes"
+    ) {
+
+        return {
+            cause: "cause_connection",
+            solution: "solution_connect"
+        };
+
+    }
+
+    if (
+        answers.device_connected === "yes" ||
+        answers.other_internet === "yes"
+    ) {
+
+        return {
+            cause: "cause_device",
+            solution: "solution_device"
+        };
+
+    }
+
+    return {
+        cause: "cause_unknown",
+        solution: "solution_unknown"
+    };
+
+}
+
+
+// =========================================
+// DISPLAY RESULTS
+// =========================================
+
+function showResults() {
+
+    finished = true;
+
+    const t = translations[language];
+
+    const result = analyzeAnswers();
+
+    document.getElementById("question-title").textContent =
+        t.resultTitle;
+
+    document.getElementById("question-counter").textContent =
+        t.resultIntro;
+
+    document.getElementById("question-options").innerHTML = "";
+
+    document.getElementById("progress-fill").style.width = "100%";
+
+    const container =
+        document.getElementById("result-container");
+
+    container.innerHTML = "";
+
+    const causeSection = document.createElement("div");
+    causeSection.className = "result-section";
+
+    const causeTitle = document.createElement("h3");
+    causeTitle.textContent = t.causeTitle;
+
+    const causeText = document.createElement("p");
+    causeText.textContent = t[result.cause];
+
+    causeSection.append(causeTitle, causeText);
+
+    const solutionSection = document.createElement("div");
+    solutionSection.className = "result-section";
+
+    const solutionTitle = document.createElement("h3");
+    solutionTitle.textContent = t.solutionTitle;
+
+    const solutionText = document.createElement("p");
+    solutionText.textContent = t[result.solution];
+
+    solutionSection.append(solutionTitle, solutionText);
+
+    container.append(causeSection, solutionSection);
+
+    document.getElementById("question-message").textContent =
+        t.disclaimer;
+
+    document.getElementById("question-message").className =
+        "disclaimer";
+
+    document.getElementById("next-button").style.display = "none";
+
+    document.getElementById("back-button").disabled =
+        history.length === 0;
+
+}
+
+
+// =========================================
 // LANGUAGE
 // =========================================
 
 function setLanguage(newLanguage) {
+
+    if (!translations[newLanguage]) return;
 
     language = newLanguage;
 
@@ -482,27 +720,37 @@ function setLanguage(newLanguage) {
     document.documentElement.dir =
         language === "ar" ? "rtl" : "ltr";
 
-    document.getElementById("nav-home").textContent =
-        translations[language].home;
+    const t = translations[language];
 
-    document.getElementById("question-tag").textContent =
-        translations[language].tag;
+    document.getElementById("nav-home").textContent = t.home;
 
-    document.getElementById("page-title").textContent =
-        translations[language].title;
+    document.getElementById("question-tag").textContent = t.tag;
 
-    document.getElementById("page-intro").textContent =
-        translations[language].intro;
+    document.getElementById("page-title").textContent = t.title;
 
-    document.getElementById("footer").textContent =
-        translations[language].footer;
+    document.getElementById("page-intro").textContent = t.intro;
+
+    document.getElementById("footer").textContent = t.footer;
 
     document.getElementById("language-toggle").textContent =
         language === "ar" ? "English" : "عربي";
 
-    renderQuestion();
+    if (finished) {
+
+        showResults();
+
+    } else {
+
+        renderQuestion();
+
+    }
 
 }
+
+
+// =========================================
+// LANGUAGE TOGGLE
+// =========================================
 
 document.getElementById("language-toggle")
     .addEventListener("click", function() {
@@ -525,7 +773,24 @@ if (!problem || !level) {
 
     document.getElementById("next-button").disabled = true;
 
-} else {
+    document.getElementById("back-button").disabled = true;
+
+}
+
+else if (level !== "basic") {
+
+    document.getElementById("question-title").textContent =
+        translations[language].unsupported;
+
+    document.getElementById("question-options").innerHTML = "";
+
+    document.getElementById("next-button").disabled = true;
+
+    document.getElementById("back-button").disabled = true;
+
+}
+
+else {
 
     setLanguage(language);
 
