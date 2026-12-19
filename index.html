@@ -63,7 +63,7 @@
                 Get Started →
             </a>
 
-            <a href="#how" class="btn secondary" id="learn">
+            <a href="report.html" class="btn primary" id="start">
                 Discover FixFlow
             </a>
 
@@ -338,6 +338,7 @@
     function setLanguage(language) {
 
         currentLanguage = language;
+        localStorage.setItem("fixflowLanguage", language);
 
         const languageContent = translations[language];
 
