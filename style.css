@@ -471,3 +471,164 @@ a:focus-visible {
     }
 
 }
+
+/* =========================================
+   19. REPORT A PROBLEM PAGE
+========================================= */
+
+.report-section {
+    min-height: 80vh;
+    padding: 75px 6%;
+    background:
+        radial-gradient(
+            circle at top right,
+            #DDD5EF,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #F0EDF8,
+            #E8E4F1
+        );
+}
+
+.report-container {
+    max-width: 720px;
+    margin: auto;
+    padding: 40px;
+    background: var(--lavender-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(48, 43, 70, 0.05);
+}
+
+.report-container h1 {
+    color: var(--graphite);
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.report-intro {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: start;
+}
+
+.form-group label {
+    display: block;
+    color: var(--graphite);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 11px;
+}
+
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #F8F6FC;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 125px;
+    line-height: 1.8;
+}
+
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(148, 133, 188, 0.12);
+}
+
+.form-group select:invalid {
+    color: var(--text-secondary);
+}
+
+.report-submit {
+    width: 100%;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+.form-message {
+    margin-top: 18px;
+    color: var(--purple-dark);
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+html[lang="ar"] .report-container {
+    font-family: "IBM Plex Sans Arabic",
+        Tahoma, Arial, sans-serif;
+    text-align: right;
+}
+
+html[lang="ar"] .report-container h1 {
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.7;
+}
+
+html[lang="ar"] .report-intro {
+    font-size: 15px;
+    line-height: 2;
+}
+
+html[lang="ar"] .form-group label {
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+html[lang="ar"] .form-group select,
+html[lang="ar"] .form-group textarea {
+    font-family: "IBM Plex Sans Arabic",
+        Tahoma, Arial, sans-serif;
+    direction: rtl;
+}
+
+html[lang="ar"] .report-submit {
+    font-family: inherit;
+}
+
+@media (max-width: 650px) {
+
+    .report-section {
+        padding: 45px 5%;
+    }
+
+    .report-container {
+        padding: 25px 20px;
+    }
+
+    .report-container h1 {
+        font-size: 27px;
+    }
+
+    .report-intro {
+        font-size: 14px;
+    }
+
+    .form-group label {
+        font-size: 14px;
+    }
+
+}
